@@ -413,3 +413,15 @@ MIT License - See [LICENSE](LICENSE) file for details
 ---
 
 **Enjoy the convenience of document conversion!** 🎉
+
+---
+
+## More from HD Dev Team
+
+We also build tools for related everyday workflows:
+
+- [AlwaysOn AI](https://beiwen-app.github.io/)
+- [LexiSprig](https://lexisprig-app.github.io/)
+- [DisplayPreset](https://displayset.github.io/)
+
+👉 [Browse all products, open-source projects, and extensions by platform](https://hddevteam.github.io/en/)
