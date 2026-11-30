@@ -409,3 +409,15 @@ MIT License - 详见 [LICENSE](LICENSE) 文件
 ---
 
 **享受文档转换的便利！** 🎉
+
+---
+
+## 我们还打造了这些工具
+
+HD Dev Team 也在维护这些相邻场景的产品：
+
+- [备问 AlwaysOn AI](https://beiwen-app.github.io/)
+- [拾词贴 LexiSprig](https://lexisprig-app.github.io/)
+- [DisplayPreset](https://displayset.github.io/)
+
+👉 [按平台浏览全部产品、开源项目与扩展](https://hddevteam.github.io/)
