@@ -2,7 +2,7 @@
   "name": "document-md-converter",
   "displayName": "OneClick Markdown Converter",
   "description": "Convert Word, Excel, PDF, and PowerPoint to Markdown/text with advanced range selection and batch processing. Export specific pages, worksheets, or slides with intuitive UI.",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "publisher": "luckyXmobile",
   "icon": "images/icon.png",
   "repository": {
@@ -76,6 +76,16 @@
         "category": "OneClick Markdown Converter"
       },
       {
+        "command": "document-md-converter.convertMarkdownToText",
+        "title": "%commands.convertMarkdownToText%",
+        "category": "OneClick Markdown Converter"
+      },
+      {
+        "command": "document-md-converter.convertWordToText",
+        "title": "%commands.convertWordToText%",
+        "category": "OneClick Markdown Converter"
+      },
+      {
         "command": "document-md-converter.convertWordTablesToCsv",
         "title": "%commands.convertWordTablesToCsv%",
         "category": "OneClick Markdown Converter"
@@ -140,6 +150,11 @@
           "group": "document-converter@1"
         },
         {
+          "when": "resourceExtname == .docx || resourceExtname == .doc",
+          "command": "document-md-converter.convertWordToText",
+          "group": "document-converter@1"
+        },
+        {
           "when": "resourceExtname == .xlsx || resourceExtname == .xls || resourceExtname == .csv",
           "command": "document-md-converter.convertExcelToMarkdown",
           "group": "document-converter@2"
@@ -182,6 +197,11 @@
         {
           "when": "resourceExtname == .md || resourceExtname == .markdown",
           "command": "document-md-converter.convertMarkdownToWord",
+          "group": "document-converter@5"
+        },
+        {
+          "when": "resourceExtname == .md || resourceExtname == .markdown",
+          "command": "document-md-converter.convertMarkdownToText",
           "group": "document-converter@5"
         },
         {
@@ -231,6 +251,12 @@
         },
         {
           "command": "document-md-converter.convertMarkdownToWord"
+        },
+        {
+          "command": "document-md-converter.convertMarkdownToText"
+        },
+        {
+          "command": "document-md-converter.convertWordToText"
         },
         {
           "command": "document-md-converter.convertPdfPagesToText"

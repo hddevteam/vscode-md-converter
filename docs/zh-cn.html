@@ -3,21 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>一键Markdown转换器 v0.6.0 - VS Code扩展</title>
-    <meta name="description" content="强大的VS Code文档转换扩展，支持Markdown转Word有序列表续行连续编号、表格保真优化、多选转换和多语言界面">
+    <title>一键Markdown转换器 v0.7.0 - VS Code扩展</title>
+    <meta name="description" content="强大的VS Code文档转换扩展，支持 Word、Markdown、Excel、PDF 和 PowerPoint 转换，新增 Markdown 和 Word 一键输出纯文本">
     <meta name="keywords" content="vscode扩展, markdown转换器, 一键转换器, word转markdown, markdown转word, word表格, markdown表格, excel转markdown, pdf转文本, powerpoint转markdown, 多选转换, 页面范围导出, 工作表导出">
     
     <!-- Open Graph Meta Tags -->
-    <meta property="og:title" content="一键Markdown转换器 v0.6.0 - VS Code扩展">
-    <meta property="og:description" content="文档转换体验持续优化：Markdown转Word有序列表续行保持连续编号，Word表格保真更好">
+    <meta property="og:title" content="一键Markdown转换器 v0.7.0 - VS Code扩展">
+    <meta property="og:description" content="新增 Markdown 和 Word 一键转换纯文本，便于直接用于 AI 调优与文档工作流">
     <meta property="og:image" content="https://hddevteam.github.io/vscode-md-converter/assets/images/hero-banner.png">
     <meta property="og:url" content="https://hddevteam.github.io/vscode-md-converter/zh-cn.html">
     <meta property="og:type" content="website">
     
     <!-- Twitter Card Meta Tags -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="一键Markdown转换器 v0.6.0 - VS Code扩展">
-    <meta name="twitter:description" content="Markdown转Word有序列表现可跨缩进续行连续编号">
+    <meta name="twitter:title" content="一键Markdown转换器 v0.7.0 - VS Code扩展">
+    <meta name="twitter:description" content="Markdown 和 Word 现可一键转换为干净的纯文本文件">
     <meta name="twitter:image" content="https://hddevteam.github.io/vscode-md-converter/assets/images/hero-banner.png">
     
     <!-- Favicon -->
@@ -96,7 +96,7 @@
             <div class="hero-content">
                 <div class="hero-badge">
                     <i class="fas fa-rocket"></i>
-                    最新 v0.6.0 - Markdown 转 Word 有序列表续行保持连续编号
+                    最新 v0.7.0 - Markdown 与 Word 一键转换纯文本
                 </div>
                 <h1 class="hero-title">
                     <span class="highlight">一键</span>文档转Markdown
@@ -312,6 +312,16 @@
                     <p class="feature-description">
                         <strong>新增：</strong>增强的 Markdown 转 Word 功能。
                         支持智能列表编号、嵌套列表、保留换行符、更稳定的表格解析和结构化诊断，生成更专业的文档。
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <h3 class="feature-title">纯文本输出 🆕</h3>
+                    <p class="feature-description">
+                        将 Markdown 或 Word 文件一键转换为干净的 .txt 文本。移除格式标记，同时保留可读结构、代码内容、链接文字和表格，方便直接用于 AI 调优工作流。
                     </p>
                 </div>
                 
@@ -582,6 +592,20 @@
       <p><a href="https://beiwen-app.github.io/">备问 AlwaysOn AI</a> · <a href="https://lexisprig-app.github.io/">拾词贴 LexiSprig</a> · <a href="https://displayset.github.io/">DisplayPreset</a></p>
     </nav>
     <script defer src="https://hddevteam.github.io/assets/js/cross-promo.js"></script>
+    <script>
+      window.addEventListener('load', function() {
+        const promo = document.getElementById('hddevteam-cross-promo');
+        const brandText = '由 HDDevTeam 打造 · 猜你也会用得上';
+        const title = promo && promo.querySelector('.hd-promo__title');
+
+        if (promo) {
+          promo.setAttribute('aria-label', brandText);
+        }
+        if (title) {
+          title.textContent = brandText;
+        }
+      });
+    </script>
     <footer class="footer">
         <div class="container">
             <div class="footer-content">

@@ -20,6 +20,8 @@ export const EnglishMessages: Messages = {
     convertPdfToImage: 'Convert PDF to Images',
     convertPowerPointToMarkdown: 'Convert PowerPoint to Markdown',
     convertMarkdownToWord: 'Convert Markdown to Word',
+    convertMarkdownToText: 'Convert Markdown to Plain Text',
+    convertWordToText: 'Convert Word to Plain Text',
     batchConvert: 'Batch Convert to Markdown',
     openConverter: 'Open Document Converter',
     debugPdfEnvironment: 'Debug PDF Environment',
@@ -40,6 +42,11 @@ export const EnglishMessages: Messages = {
       title: 'Word to Markdown',
       description: 'Convert Word documents (.docx, .doc) to Markdown format, preserving text structure and basic formatting.',
       buttonText: 'Select File to Convert'
+    },
+    plainText: {
+      title: 'Document to Plain Text',
+      description: 'Remove Markdown formatting or extract Word text into a clean .txt file, ready to paste into AI and document workflows.',
+      buttonText: 'Select Markdown File'
     },
     excelToMarkdown: {
       title: 'Excel/CSV to Markdown',
@@ -176,6 +183,7 @@ export const EnglishMessages: Messages = {
   // File types
   fileTypes: {
     wordDocuments: 'Word Documents (.docx, .doc)',
+    markdownFiles: 'Markdown Files (.md, .markdown)',
     excelFiles: 'Excel Files (.xlsx, .xls)',
     csvFiles: 'CSV Files (.csv)',
     pdfDocuments: 'PDF Documents (.pdf)'
@@ -341,6 +349,11 @@ export const EnglishMessages: Messages = {
     conversionWarnings: '⚠️ Conversion Warnings',
     documentFormatSpecial: '- Document format is special or corrupted',
     passwordProtected: '- Document is password protected'
+  },
+
+  plainText: {
+    noTextContent: 'No readable text content was found in the source file',
+    extractionTimeout: 'Word text extraction timed out'
   },
 
   // Debug environment messages

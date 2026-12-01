@@ -9,11 +9,17 @@ A powerful VS Code extension for converting various document formats to Markdown
 ### Supported Document Types
 - **Word Documents** (.docx, .doc) → Markdown
 - **Markdown Files** (.md, .markdown) → Word Documents (.docx) ⭐ **NEW in v0.4.0**
+- **Markdown Files** (.md, .markdown) → Plain Text (.txt)
+- **Word Documents** (.docx, .doc) → Plain Text (.txt)
 - **Excel Spreadsheets** (.xlsx, .xls, .csv) → Markdown Tables
 - **Excel Spreadsheets** (.xlsx, .xls) → CSV Files
 - **PDF Documents** (.pdf) → Text Files
 - **PDF Documents** (.pdf) → PNG Images *(requires poppler-utils)*
 - **PowerPoint Presentations** (.pptx, .ppt) → Markdown
+
+### 🆕 v0.7.0 Highlights
+- **✅ Markdown to Plain Text** - Strip Markdown formatting while preserving readable content and code for AI and document workflows.
+- **✅ Word to Plain Text** - Extract Word document text directly into clean `.txt` files.
 
 ### 🆕 v0.6.0 Highlights
 - **✅ Markdown to Word List Numbering** - Indented continuation text stays with its ordered list item, so subsequent items no longer restart at 1.
@@ -107,6 +113,8 @@ npm run compile
 ### Available Commands (v0.4.0)
 - `Convert Word to Markdown` - Convert Word documents to Markdown
 - `Convert Markdown to Word` - Convert Markdown files to Word documents (.docx)
+- `Convert Markdown to Plain Text` - Remove Markdown formatting and save clean text for AI or document workflows
+- `Convert Word to Plain Text` - Extract readable Word content directly into a text file
 - `Convert Excel to Markdown` - Convert Excel files to Markdown tables
 - `Convert Excel to CSV` - Convert Excel files to CSV format
 - `Convert PDF to Text` - Convert PDF to text files
@@ -161,6 +169,11 @@ npm run compile
 - Handle lists and tables
 - Support .docx and .doc formats
 - Smart timeout handling (prevents .doc file freezing)
+
+### Plain Text Conversion
+- Remove Markdown headings, emphasis, links, images, lists, blockquote markers, code fences, and table syntax
+- Preserve readable text, code content, link labels, image alt text, and tabular structure
+- Extract Word text directly to `.txt` without Markdown metadata or conversion formatting
 
 ### Excel Spreadsheet Conversion
 - **To Markdown**: Convert to Markdown table format

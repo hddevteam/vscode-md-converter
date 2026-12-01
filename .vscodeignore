@@ -21,6 +21,8 @@ scripts/**
 **/*.pyc
 **/*.pyo
 .DS_Store
+.env
+.env.*
 *.test.js
 *.test.ts
 coverage/**

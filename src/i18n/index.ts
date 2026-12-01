@@ -23,6 +23,8 @@ export interface Messages {
     convertPdfToImage: string;
     convertPowerPointToMarkdown: string;
     convertMarkdownToWord: string;
+    convertMarkdownToText: string;
+    convertWordToText: string;
     batchConvert: string;
     openConverter: string;
     debugPdfEnvironment: string;
@@ -40,6 +42,11 @@ export interface Messages {
   webview: {
     title: string;
     wordToMarkdown: {
+      title: string;
+      description: string;
+      buttonText: string;
+    };
+    plainText: {
       title: string;
       description: string;
       buttonText: string;
@@ -179,6 +186,7 @@ export interface Messages {
   // File types
   fileTypes: {
     wordDocuments: string;
+    markdownFiles: string;
     excelFiles: string;
     csvFiles: string;
     pdfDocuments: string;
@@ -344,6 +352,11 @@ export interface Messages {
     conversionWarnings: string;
     documentFormatSpecial: string;
     passwordProtected: string;
+  };
+
+  plainText: {
+    noTextContent: string;
+    extractionTimeout: string;
   };
 
   // Debug environment messages

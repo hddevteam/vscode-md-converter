@@ -40,6 +40,12 @@ export function openConverter() {
         case 'convertPowerPoint':
           vscode.commands.executeCommand('document-md-converter.convertPowerPointToMarkdown');
           return;
+        case 'convertMarkdownToText':
+          vscode.commands.executeCommand('document-md-converter.convertMarkdownToText');
+          return;
+        case 'convertWordToText':
+          vscode.commands.executeCommand('document-md-converter.convertWordToText');
+          return;
         case 'batchConvert':
           vscode.commands.executeCommand('document-md-converter.batchConvert');
           return;
@@ -64,6 +70,12 @@ function getWebviewContent() {
       title: I18n.t('webview.wordToMarkdown.title'),
       description: I18n.t('webview.wordToMarkdown.description'),
       buttonText: I18n.t('webview.wordToMarkdown.buttonText')
+    },
+    plainText: {
+      title: I18n.t('webview.plainText.title'),
+      description: I18n.t('webview.plainText.description'),
+      markdownButtonText: I18n.t('commands.convertMarkdownToText'),
+      wordButtonText: I18n.t('commands.convertWordToText')
     },
     excelToMarkdown: {
       title: I18n.t('webview.excelToMarkdown.title'),
@@ -176,6 +188,23 @@ function getWebviewContent() {
   </div>
   
   <div class="card">
+    <h2 class="card-title">${webviewStrings.plainText.title}</h2>
+    <div class="card-content">
+      ${webviewStrings.plainText.description}
+    </div>
+    <div>
+      <span class="formats">.md</span>
+      <span class="formats">.docx</span>
+      <span class="formats">.doc</span>
+      <span class="formats">→</span>
+      <span class="formats">.txt</span>
+    </div>
+    <br>
+    <button class="btn" id="convertMarkdownToText">${webviewStrings.plainText.markdownButtonText}</button>
+    <button class="btn" id="convertWordToText">${webviewStrings.plainText.wordButtonText}</button>
+  </div>
+
+  <div class="card">
     <h2 class="card-title">${webviewStrings.excelToMarkdown.title}</h2>
     <div class="card-content">
       ${webviewStrings.excelToMarkdown.description}
@@ -238,6 +267,14 @@ function getWebviewContent() {
       // Event handling
       document.getElementById('convertWord').addEventListener('click', function() {
         vscode.postMessage({ command: 'convertWord' });
+      });
+
+      document.getElementById('convertMarkdownToText').addEventListener('click', function() {
+        vscode.postMessage({ command: 'convertMarkdownToText' });
+      });
+
+      document.getElementById('convertWordToText').addEventListener('click', function() {
+        vscode.postMessage({ command: 'convertWordToText' });
       });
       
       document.getElementById('convertExcel').addEventListener('click', function() {

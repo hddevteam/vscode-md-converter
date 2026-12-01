@@ -20,6 +20,8 @@ export const ChineseMessages: Messages = {
     convertPdfToImage: '将PDF转换为图片',
     convertPowerPointToMarkdown: '将PowerPoint转换为Markdown',
     convertMarkdownToWord: '将Markdown转换为Word',
+    convertMarkdownToText: '将Markdown转换为纯文本',
+    convertWordToText: '将Word转换为纯文本',
     batchConvert: '批量转换Markdown',
     openConverter: '打开文档转换器',
     debugPdfEnvironment: '调试PDF环境',
@@ -40,6 +42,11 @@ export const ChineseMessages: Messages = {
       title: 'Word 转 Markdown',
       description: '将 Word 文档 (.docx, .doc) 转换为 Markdown 格式，保留文本结构和基本格式。',
       buttonText: '选择文件转换'
+    },
+    plainText: {
+      title: '文档转纯文本',
+      description: '清除 Markdown 格式或提取 Word 文本，生成可直接粘贴到 AI 和文档工作流的 .txt 文件。',
+      buttonText: '选择 Markdown 文件'
     },
     excelToMarkdown: {
       title: 'Excel/CSV 转 Markdown',
@@ -176,6 +183,7 @@ export const ChineseMessages: Messages = {
   // File types
   fileTypes: {
     wordDocuments: 'Word文档 (.docx, .doc)',
+    markdownFiles: 'Markdown文件 (.md, .markdown)',
     excelFiles: 'Excel文件 (.xlsx, .xls)',
     csvFiles: 'CSV文件 (.csv)',
     pdfDocuments: 'PDF文档 (.pdf)'
@@ -341,6 +349,11 @@ export const ChineseMessages: Messages = {
     conversionWarnings: '⚠️ 转换警告',
     documentFormatSpecial: '- 文档格式特殊或已损坏',
     passwordProtected: '- 文档受密码保护'
+  },
+
+  plainText: {
+    noTextContent: '源文件中未找到可读取的文本内容',
+    extractionTimeout: 'Word 文本提取超时'
   },
 
   // Debug environment messages

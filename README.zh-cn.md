@@ -9,11 +9,17 @@
 ### 支持的文档类型
 - **Word文档** (.docx, .doc) → Markdown
 - **Markdown文件** (.md, .markdown) → Word文档 (.docx) ⭐ **v0.4.0新增**
+- **Markdown文件** (.md, .markdown) → 纯文本 (.txt)
+- **Word文档** (.docx, .doc) → 纯文本 (.txt)
 - **Excel表格** (.xlsx, .xls, .csv) → Markdown表格
 - **Excel表格** (.xlsx, .xls) → CSV文件
 - **PDF文档** (.pdf) → 文本文件
 - **PDF文档** (.pdf) → PNG图片 *(需要poppler-utils工具)*
 - **PowerPoint演示文稿** (.pptx, .ppt) → Markdown
+
+### 🆕 v0.7.0 亮点
+- **✅ Markdown 转纯文本** - 清除 Markdown 格式，同时保留可读内容和代码文本，便于 AI 与文档工作流。
+- **✅ Word 转纯文本** - 将 Word 文档正文直接提取为干净的 `.txt` 文件。
 
 ### 🆕 v0.6.0 亮点
 - **✅ Markdown 转 Word 有序列表编号** - 缩进续行会保留在对应列表项中，后续项目不再重复从 1 开始。
@@ -103,6 +109,8 @@ npm run compile
 ### 可用命令 (v0.4.0)
 - `将Word转换为Markdown` - 转换Word文档为Markdown
 - `将Markdown转换为Word` - 转换Markdown文件为Word文档 (.docx)
+- `将Markdown转换为纯文本` - 移除 Markdown 格式，生成可直接用于 AI 或文档工作流的纯文本
+- `将Word转换为纯文本` - 将 Word 文档的可读内容直接提取为文本文件
 - `将Excel转换为Markdown` - 转换Excel文件为Markdown表格
 - `将Excel转换为CSV` - 转换Excel文件为CSV格式
 - `将PDF转换为文本` - 转换PDF为文本文件
@@ -157,6 +165,11 @@ npm run compile
 - 处理列表和表格
 - 支持 .docx 和 .doc 格式
 - 智能超时处理（避免.doc文件卡死）
+
+### 纯文本转换
+- 移除 Markdown 标题、强调、链接、图片、列表、引用、代码围栏和表格语法
+- 保留可读文本、代码内容、链接文字、图片替代文本和表格结构
+- 将 Word 文本直接提取为 `.txt`，不包含 Markdown 元数据或转换格式
 
 ### Excel表格转换
 - **转换为Markdown**: 转换为Markdown表格格式

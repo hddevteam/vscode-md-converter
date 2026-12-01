@@ -4,6 +4,12 @@ All notable changes to the "document-md-converter" extension will be documented 
 
 Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how to structure this file.
 
+## [0.7.0] - 2026-12-01
+
+### Added
+- Added one-click Markdown to plain text conversion with heading, list, emphasis, link, code block, HTML, and table cleanup.
+- Added direct Word to plain text conversion for `.docx` and `.doc` files.
+
 ## [0.6.0] - 2026-12-01
 
 ### Fixed
