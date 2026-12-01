@@ -145,6 +145,44 @@ suite('MarkdownToWord line breaks and blockquote rendering', () => {
     assert.ok(uniqueNumIds.length >= 2, `Expected at least 2 distinct numId values for separate ordered lists, got ${uniqueNumIds.length}: ${uniqueNumIds.join(', ')}`);
   });
 
+  test('should keep indented continuation text within one ordered list sequence', async () => {
+    await fs.mkdir(tempDir, { recursive: true });
+    const mdPath = path.join(tempDir, 'ordered_list_continuations.md');
+    const items = [
+      ['智慧校园与信息化统筹规划', '负责智慧校园相关公共底座的规划、建设、运营与运维协调。'],
+      ['三校区数据中心与基础云平台管理', '负责数据中心基础架构、私有云平台及网站群云平台的规划、建设与运维。'],
+      ['校级公共基础平台运营与保障', '负责全校统一身份认证平台、邮件系统、站群系统及 VPN 的运行保障。']
+    ];
+    const markdown = items
+      .flatMap(([title, description], index) => [
+        `${index + 1}. **${title}**`,
+        `    ${description}`
+      ])
+      .join('\n');
+
+    await fs.writeFile(mdPath, markdown, 'utf-8');
+    const result = await MarkdownToWordConverter.convert(mdPath, { outputDirectory: tempDir });
+    assert.strictEqual(result.success, true, `Conversion failed: ${(result as any).error}`);
+    assert.ok(result.outputPath);
+
+    const xml = await getDocumentXml(result.outputPath!);
+    const itemParagraphs = items.map(([title]) => getParagraphXmlContainingText(xml, title));
+    const numIds = itemParagraphs.map(extractNumIdFromParagraphXml);
+
+    assert.ok(numIds.every(Boolean), 'Expected every item to have Word numbering');
+    assert.strictEqual(
+      new Set(numIds).size,
+      1,
+      `Expected all items with indented continuation text to share one numbering instance, got ${numIds.join(', ')}`
+    );
+    items.forEach(([title, description], index) => {
+      assert.ok(
+        itemParagraphs[index].includes(description),
+        `Expected continuation text to stay with list item: ${title}`
+      );
+    });
+  });
+
   test('should NOT restart numbering within the same ordered list when nested bullets exist', async () => {
     await fs.mkdir(tempDir, { recursive: true });
     const mdPath = path.join(tempDir, 'ordered_list_nested_bullets.md');

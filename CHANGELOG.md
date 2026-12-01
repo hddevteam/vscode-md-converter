@@ -4,6 +4,11 @@ All notable changes to the "document-md-converter" extension will be documented 
 
 Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how to structure this file.
 
+## [0.6.0] - 2026-12-01
+
+### Fixed
+- Markdown -> Word: Indented continuation lines now stay within their ordered list items, preventing each item from restarting at 1.
+
 ## [0.5.4] - 2026-04-27
 
 ### Fixed

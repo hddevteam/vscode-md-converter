@@ -15,6 +15,9 @@
 - **PDF文档** (.pdf) → PNG图片 *(需要poppler-utils工具)*
 - **PowerPoint演示文稿** (.pptx, .ppt) → Markdown
 
+### 🆕 v0.6.0 亮点
+- **✅ Markdown 转 Word 有序列表编号** - 缩进续行会保留在对应列表项中，后续项目不再重复从 1 开始。
+
 ### 🆕 v0.5.4 亮点
 - **✅ Word 表格保真** - DOCX 表格现在会转换为 Markdown 表格语法，不再被压平成普通文本。
 - **✅ Markdown 表格解析** - Markdown 转 Word 会保留空单元格和转义竖线。
@@ -241,7 +244,10 @@ npm run compile
 - Excel → `.md` 文件（包含表格）
 - PDF → `.txt` 文件
 
-## 🚀 最新功能 (v0.5.4)
+## 🚀 最新功能 (v0.6.0)
+
+### 有序列表连续编号
+- 缩进续行会作为 Markdown 列表项的一部分写入 Word，确保后续项目编号连续。
 
 ### 更好的表格保真
 - Word 转 Markdown 会将 DOCX 表格保留为 Markdown 表格语法

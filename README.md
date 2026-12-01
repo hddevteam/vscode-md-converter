@@ -15,6 +15,9 @@ A powerful VS Code extension for converting various document formats to Markdown
 - **PDF Documents** (.pdf) → PNG Images *(requires poppler-utils)*
 - **PowerPoint Presentations** (.pptx, .ppt) → Markdown
 
+### 🆕 v0.6.0 Highlights
+- **✅ Markdown to Word List Numbering** - Indented continuation text stays with its ordered list item, so subsequent items no longer restart at 1.
+
 ### 🆕 v0.5.4 Highlights
 - **✅ Word Table Fidelity** - DOCX tables now convert to Markdown table syntax instead of flattened text.
 - **✅ Markdown Table Parsing** - Markdown to Word now preserves empty cells and escaped pipe characters.
@@ -241,7 +244,10 @@ All converted files are saved in the same directory as the original files with a
 - Excel → `.md` files (with tables)
 - PDF → `.txt` files
 
-## 🚀 Latest Features (v0.5.4)
+## 🚀 Latest Features (v0.6.0)
+
+### Continuous Ordered Lists
+- Indented continuation lines remain part of their Markdown list items, preserving sequential numbering in Word.
 
 ### Better Table Fidelity
 - Word to Markdown keeps DOCX tables as Markdown table syntax

@@ -895,6 +895,8 @@ export class MarkdownToWordConverter {
   ): { tokens: MarkdownToken[]; nextIndex: number } {
     const tokens: MarkdownToken[] = [];
     let i = startIndex;
+    let currentItem: MarkdownToken | undefined;
+    let currentItemIndent = 0;
 
     while (i < lines.length) {
       const line = lines[i];
@@ -909,17 +911,25 @@ export class MarkdownToWordConverter {
       const markerMatch = trimmed.match(/^(\d+\.|\-|\+|\*)\s+/);
 
       if (!markerMatch) {
+        if (currentItem && indent > currentItemIndent) {
+          currentItem.content += `\n${trimmed}`;
+          i++;
+          continue;
+        }
+
         break;
       }
 
       const marker = markerMatch[1];
       const content = trimmed.substring(markerMatch[0].length);
       const isOrderedItem = /^\d+\.$/.test(marker);
-      tokens.push({
+      currentItem = {
         type: isOrderedItem ? TokenType.OrderedListItem : TokenType.UnorderedListItem,
         content,
         level: Math.floor(indent / 2)
-      });
+      };
+      currentItemIndent = indent;
+      tokens.push(currentItem);
 
       i++;
     }
