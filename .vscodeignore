@@ -12,7 +12,8 @@ vsc-extension-quickstart.md
 **/*.map
 **/*.ts
 **/.vscode-test.*
-!dist/**
+dist/**
+!dist/extension.js
 .venv/**
 project_docs/**
 scripts/**
@@ -25,3 +26,6 @@ scripts/**
 coverage/**
 .nyc_output/**
 *.vsix
+.github/**
+docs/**
+test/**

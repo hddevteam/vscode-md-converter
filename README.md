@@ -422,7 +422,7 @@ MIT License - See [LICENSE](LICENSE) file for details
 
 ---
 
-## More from HD Dev Team
+## More from HDDevTeam
 
 We also build tools for related everyday workflows:
 
