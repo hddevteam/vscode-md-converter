@@ -5,28 +5,34 @@
     <meta name="msvalidate.01" content="1291839334BA1672DC26E8190052CEB3" />
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OneClick Markdown Converter v0.7.0 - VS Code Extension</title>
-    <meta name="description" content="A powerful VS Code extension for converting Word, Markdown, Excel, PDF, and PowerPoint documents to Markdown, Word, images, CSV, and clean plain text">
+    <title>Word to Markdown Converter for VS Code | OneClick</title>
+    <meta name="description" content="Convert Word, Excel, PDF, and PowerPoint files to Markdown or plain text in VS Code. Preserve tables and batch convert documents with OneClick Markdown Converter.">
     <meta name="keywords" content="vscode extension, markdown converter, oneclick converter, word to markdown, markdown to word, word tables, markdown tables, excel to markdown, pdf to text, powerpoint to markdown, page range export, worksheet export">
     
     <!-- Open Graph Meta Tags -->
-    <meta property="og:title" content="OneClick Markdown Converter v0.7.0 - VS Code Extension">
-    <meta property="og:description" content="Convert Markdown and Word documents to clean plain text, plus reliable Markdown, Word, CSV, PDF image, and table workflows">
-    <meta property="og:image" content="https://hddevteam.github.io/vscode-md-converter/assets/images/hero-banner.png">
+    <meta property="og:title" content="Word to Markdown Converter for VS Code | OneClick">
+    <meta property="og:description" content="Convert Word, Excel, PDF, and PowerPoint files to Markdown or plain text in VS Code.">
+    <meta property="og:image" content="https://hddevteam.github.io/vscode-md-converter/assets/images/og-image.png">
     <meta property="og:url" content="https://hddevteam.github.io/vscode-md-converter/">
     <meta property="og:type" content="website">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="zh_CN">
+    <link rel="canonical" href="https://hddevteam.github.io/vscode-md-converter/">
+    <link rel="alternate" hreflang="en" href="https://hddevteam.github.io/vscode-md-converter/">
+    <link rel="alternate" hreflang="zh-CN" href="https://hddevteam.github.io/vscode-md-converter/zh-cn.html">
+    <link rel="alternate" hreflang="x-default" href="https://hddevteam.github.io/vscode-md-converter/">
     
     <!-- Twitter Card Meta Tags -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="OneClick Markdown Converter v0.7.0 - VS Code Extension">
-    <meta name="twitter:description" content="Markdown and Word documents can now be converted to clean plain text for AI and document workflows">
-    <meta name="twitter:image" content="https://hddevteam.github.io/vscode-md-converter/assets/images/hero-banner.png">
+    <meta name="twitter:title" content="Word to Markdown Converter for VS Code | OneClick">
+    <meta name="twitter:description" content="Convert Word, Excel, PDF, and PowerPoint files to Markdown or plain text in VS Code.">
+    <meta name="twitter:image" content="https://hddevteam.github.io/vscode-md-converter/assets/images/og-image.png">
     
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="./assets/images/icon.png">
     
     <!-- CSS Styles -->
-    <link rel="stylesheet" href="./assets/css/style.css">
+    <link rel="stylesheet" href="./assets/css/style.css?v=20261204">
     
     <!-- Font Awesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -68,21 +74,27 @@
 </head>
 <body>
     <!-- Navigation -->
-    <nav class="navbar">
+    <nav class="navbar" aria-label="Main navigation">
         <div class="nav-container">
             <div class="nav-logo">
                 <img src="./assets/images/icon.png" alt="OneClick Markdown Converter Logo" class="nav-icon">
                 <span class="nav-title">OneClick Markdown Converter</span>
             </div>
-            <div class="nav-links">
+            <div class="nav-links" id="site-nav-links">
                 <a href="#features" class="nav-link">Features</a>
                 <a href="#installation" class="nav-link">Installation</a>
                 <a href="#usage" class="nav-link">Usage</a>
                 <a href="#support" class="nav-link">Support</a>
-                <a href="./zh-cn.html" class="nav-link">中文</a>
+                <a href="./zh-cn.html" class="nav-link nav-language-link">中文</a>
                 <a href="https://github.com/hddevteam/vscode-md-converter" class="nav-link" target="_blank" rel="noopener noreferrer">
                     <i class="fab fa-github"></i> GitHub
                 </a>
+            </div>
+            <div class="mobile-nav-controls">
+                <a href="./zh-cn.html" class="mobile-language-switch">中文</a>
+                <button class="nav-menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="site-nav-links" aria-expanded="false">
+                    <i class="fas fa-bars" aria-hidden="true"></i>
+                </button>
             </div>
         </div>
     </nav>
@@ -99,9 +111,7 @@
                     <span class="highlight">OneClick</span> Document to Markdown Conversion
                 </h1>
                 <p class="hero-description">
-                    A powerful VS Code extension that seamlessly converts Word documents, Excel spreadsheets, 
-                    PDF files, and PowerPoint presentations to Markdown and text formats with just one click. 
-                    Features reliable table preservation, revolutionary multi-select conversion, advanced page range selection, worksheet export, slide export, batch processing, multi-language support, and smart text optimization.
+                    Convert Word, Excel, PDF, and PowerPoint files to Markdown or plain text in VS Code. Preserve tables, convert multiple files together, and export selected pages, worksheets, or slides.
                 </p>
                 <div class="hero-buttons">
                     <a href="https://marketplace.visualstudio.com/items?itemName=luckyXmobile.document-md-converter" 
@@ -115,6 +125,7 @@
                         View Source
                     </a>
                 </div>
+                <p class="hero-availability"><i class="fas fa-desktop" aria-hidden="true"></i> Requires desktop VS Code.</p>
                 <div class="hero-stats">
                     <div class="stat">
                         <div class="stat-number">4</div>
@@ -142,20 +153,21 @@
                             .demo-stream-1 { animation: dataStreamMove 8s infinite linear, showStream 8s infinite ease-in-out; }
                             .demo-stream-2 { animation: dataStreamMove 8s infinite linear, showStream 8s infinite ease-in-out; animation-delay: 0.1s; stroke-dasharray: 15 15; }
                             .demo-stream-3 { animation: dataStreamMove 8s infinite linear, showStream 8s infinite ease-in-out; animation-delay: 0.2s; stroke-dasharray: 5 10; }
-                            .demo-out-card { transform-origin: 250px 320px; animation: popCard 8s infinite cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+                            .demo-out-card { transform-box: fill-box; transform-origin: center; animation: popCard 8s infinite cubic-bezier(0.175, 0.885, 0.32, 1.275); }
                             .demo-code-lines { clip-path: inset(0 100% 0 0); animation: revealCode 8s infinite ease-out; }
                             .demo-text-main { fill: #f8fafc; }
+                            .demo-file-name { font-size: 34px; }
                             .demo-bg-vscode { fill: #1e1e1e; }
                             .demo-bg-vscode-light { fill: #252526; }
                             .demo-border-vscode { stroke: #333333; }
                             
-                            @keyframes selectBox { 0%, 15% { opacity: 0; height: 0; width: 0; } 15.5% { opacity: 1; height: 0; width: 350px; } 22%, 45% { opacity: 1; height: 530px; width: 350px; } 46%, 100% { opacity: 0; height: 530px; width: 350px; } }
-                            @keyframes fileHighlight { 0%, 20% { fill: transparent; } 22%, 45% { fill: rgba(255, 255, 255, 0.1); } 46%, 100% { fill: transparent; } }
-                            @keyframes cursorMove { 0%, 5% { transform: translate(1100px, 600px); opacity: 0; } 10% { transform: translate(950px, 400px); opacity: 1; } 15% { transform: translate(850px, 50px); opacity: 1; } 22% { transform: translate(1150px, 520px); opacity: 1; } 25% { transform: translate(1150px, 520px); opacity: 1; } 30% { transform: translate(600px, 40px); opacity: 1; } 33% { transform: translate(600px, 40px) scale(0.9); opacity: 1; } 35% { transform: translate(600px, 40px) scale(1); opacity: 1; } 40%, 100% { transform: translate(500px, -50px); opacity: 0; } }
-                            @keyframes cmdDrop { 0%, 28% { transform: translateY(-90px); opacity: 0; } 32%, 50% { transform: translateY(0px); opacity: 1; } 55%, 100% { transform: translateY(-90px); opacity: 0; } }
-                            @keyframes showStream { 0%, 40% { opacity: 0; } 42%, 48% { opacity: 1; } 52%, 100% { opacity: 0; } }
+                            @keyframes selectBox { 0%, 15% { opacity: 0; height: 0; width: 0; } 15.5% { opacity: 1; height: 0; width: 350px; } 22%, 42% { opacity: 1; height: 530px; width: 350px; } 45%, 100% { opacity: 0; height: 530px; width: 350px; } }
+                            @keyframes fileHighlight { 0%, 20% { fill: transparent; } 22%, 42% { fill: rgba(255, 255, 255, 0.1); } 45%, 100% { fill: transparent; } }
+                            @keyframes cursorMove { 0%, 5% { transform: translate(1100px, 600px); opacity: 0; } 10% { transform: translate(950px, 400px); opacity: 1; } 15% { transform: translate(850px, 190px); opacity: 1; } 22% { transform: translate(1115px, 590px); opacity: 1; } 25% { transform: translate(1115px, 590px); opacity: 1; } 30% { transform: translate(300px, 82px); opacity: 1; } 33% { transform: translate(300px, 82px) scale(0.9); opacity: 1; } 35% { transform: translate(300px, 82px) scale(1); opacity: 1; } 40%, 100% { transform: translate(500px, -50px); opacity: 0; } }
+                            @keyframes cmdDrop { 0%, 26% { transform: translate(30px, -150px); opacity: 0; } 30%, 40% { transform: translate(30px, 0); opacity: 1; } 44%, 100% { transform: translate(30px, -150px); opacity: 0; } }
+                            @keyframes showStream { 0%, 43% { opacity: 0; } 46%, 51% { opacity: 1; } 55%, 100% { opacity: 0; } }
                             @keyframes dataStreamMove { to { stroke-dashoffset: 400; } }
-                            @keyframes popCard { 0%, 48% { transform: scale(0.8) translateY(30px); opacity: 0; } 52%, 92% { transform: scale(1) translateY(0); opacity: 1; } 96%, 100% { transform: scale(0.9) translateY(20px); opacity: 0; } }
+                            @keyframes popCard { 0%, 55% { transform: translate(30px, 225px) scale(0.96) translateY(8px); opacity: 0; } 58%, 92% { transform: translate(30px, 225px) scale(1) translateY(0); opacity: 1; } 96%, 100% { transform: translate(30px, 225px) scale(0.96) translateY(8px); opacity: 0; } }
                             @keyframes revealCode { 0%, 55% { clip-path: inset(0 100% 0 0); } 65%, 92% { clip-path: inset(0 0 0 0); } 96%, 100% { clip-path: inset(0 100% 0 0); } }
                         </style>
                         <defs>
@@ -174,16 +186,16 @@
                         </defs>
                         
                         <!-- LEFT: Output Markdown Card -->
-                        <g class="demo-out-card" transform="translate(30, 60)">
-                            <rect width="480" height="530" rx="14" class="demo-bg-vscode demo-border-vscode" stroke-width="2" filter="url(#demo-shadow)"/>
-                            <rect width="480" height="50" rx="14" fill="#2d2d2d" />
-                            <rect y="35" width="480" height="15" fill="#2d2d2d" />
+                        <g class="demo-out-card">
+                            <rect width="600" height="400" rx="14" class="demo-bg-vscode demo-border-vscode" stroke-width="2" filter="url(#demo-shadow)"/>
+                            <rect width="600" height="50" rx="14" fill="#2d2d2d" />
+                            <rect y="35" width="600" height="15" fill="#2d2d2d" />
                             <rect x="20" y="12" width="28" height="28" rx="6" fill="#06b6d4" />
                             <text x="34" y="32" font-family="sans-serif" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">M⬇</text>
                             <text x="65" y="32" font-family="sans-serif" font-size="20" class="demo-text-main" font-weight="bold">Document.md</text>
 
-                            <rect x="15" y="65" width="220" height="445" rx="6" class="demo-bg-vscode-light" />
-                            <rect x="245" y="65" width="220" height="445" rx="6" fill="#ffffff" />
+                            <rect x="15" y="65" width="275" height="315" rx="6" class="demo-bg-vscode-light" />
+                            <rect x="305" y="65" width="280" height="315" rx="6" fill="#ffffff" />
 
                             <g class="demo-code-lines">
                                 <!-- Code Editor Left Side -->
@@ -204,39 +216,43 @@
                                 <rect x="25" y="310" width="140" height="4" rx="2" fill="#7a7a7a" />
                                 
                                 <!-- Rendered Preview Right Side -->
-                                <rect x="260" y="90" width="150" height="12" rx="3" fill="#1e293b" />
-                                <rect x="260" y="115" width="180" height="5" rx="2.5" fill="#94a3b8" />
-                                <rect x="260" y="127" width="150" height="5" rx="2.5" fill="#94a3b8" />
-                                <rect x="260" y="139" width="190" height="5" rx="2.5" fill="#94a3b8" />
+                                <rect x="320" y="90" width="150" height="12" rx="3" fill="#1e293b" />
+                                <rect x="320" y="115" width="180" height="5" rx="2.5" fill="#94a3b8" />
+                                <rect x="320" y="127" width="150" height="5" rx="2.5" fill="#94a3b8" />
+                                <rect x="320" y="139" width="190" height="5" rx="2.5" fill="#94a3b8" />
                                 
-                                <rect x="260" y="165" width="100" height="9" rx="3" fill="#1e293b" />
-                                <rect x="260" y="185" width="190" height="5" rx="2.5" fill="#94a3b8" />
-                                <rect x="260" y="197" width="130" height="5" rx="2.5" fill="#94a3b8" />
+                                <rect x="320" y="165" width="100" height="9" rx="3" fill="#1e293b" />
+                                <rect x="320" y="185" width="190" height="5" rx="2.5" fill="#94a3b8" />
+                                <rect x="320" y="197" width="130" height="5" rx="2.5" fill="#94a3b8" />
                                 
-                                <rect x="260" y="220" width="180" height="45" rx="4" fill="#cbd5e1" />
-                                <rect x="265" y="225" width="40" height="35" rx="2" fill="#475569" />
-                                <rect x="315" y="225" width="115" height="35" rx="2" fill="#f1f5f9" />
+                                <rect x="320" y="220" width="180" height="45" rx="4" fill="#cbd5e1" />
+                                <rect x="325" y="225" width="40" height="35" rx="2" fill="#475569" />
+                                <rect x="375" y="225" width="115" height="35" rx="2" fill="#f1f5f9" />
 
-                                <rect x="260" y="280" width="100" height="9" rx="3" fill="#1e293b" />
-                                <rect x="260" y="300" width="190" height="5" rx="2.5" fill="#94a3b8" />
-                                <rect x="260" y="312" width="150" height="5" rx="2.5" fill="#94a3b8" />
+                                <rect x="320" y="280" width="100" height="9" rx="3" fill="#1e293b" />
+                                <rect x="320" y="300" width="190" height="5" rx="2.5" fill="#94a3b8" />
+                                <rect x="320" y="312" width="150" height="5" rx="2.5" fill="#94a3b8" />
                             </g>
                         </g>
 
-                        <!-- COMMAND PALETTE IN CENTER -->
-                        <g class="demo-cmd-palette" transform="translate(350, 15)">
-                            <rect width="500" height="70" rx="12" class="demo-bg-vscode demo-border-vscode" stroke-width="2" filter="url(#demo-shadow)"/>
-                            <text x="30" y="45" font-family="monospace" font-size="28" fill="#06b6d4" font-weight="bold">></text>
-                            <text x="65" y="43" font-family="sans-serif" font-size="26" class="demo-text-main">OneClick Markdown: Convert...</text>
+                        <!-- CONTEXT MENU -->
+                        <g class="demo-cmd-palette">
+                            <rect width="690" height="126" rx="12" class="demo-bg-vscode demo-border-vscode" stroke-width="2" filter="url(#demo-shadow)"/>
+                            <rect width="690" height="46" rx="12" fill="#2d2d2d" />
+                            <rect y="34" width="690" height="12" fill="#2d2d2d" />
+                            <text x="22" y="31" font-family="monospace" font-size="25" fill="#06b6d4" font-weight="bold">›</text>
+                            <text x="50" y="31" font-family="sans-serif" font-size="25" class="demo-text-main" font-weight="bold">OneClick Markdown Converter</text>
+                            <rect x="8" y="54" width="674" height="60" rx="4" fill="#094771" />
+                            <text x="28" y="84" font-family="sans-serif" font-size="34" class="demo-text-main" dominant-baseline="middle">Convert selected files to Markdown</text>
                         </g>
 
                         <!-- DATA STREAM (Direction Right to Left) -->
-                        <path class="demo-data-stream demo-stream-1" d="M 830 320 C 730 200, 630 320, 520 320" stroke="url(#demo-primary-grad)" stroke-width="8" stroke-dasharray="15 25"/>
-                        <path class="demo-data-stream demo-stream-2" d="M 830 350 C 730 350, 630 360, 520 320" stroke="#06b6d4" stroke-width="5" />
-                        <path class="demo-data-stream demo-stream-3" d="M 830 380 C 730 450, 630 300, 520 320" stroke="#10b981" stroke-width="3" />
+                        <path class="demo-data-stream demo-stream-1" d="M 790 330 C 750 315, 700 430, 650 430" stroke="url(#demo-primary-grad)" stroke-width="8" stroke-dasharray="15 25"/>
+                        <path class="demo-data-stream demo-stream-2" d="M 790 360 C 750 360, 700 430, 650 430" stroke="#06b6d4" stroke-width="5" />
+                        <path class="demo-data-stream demo-stream-3" d="M 790 390 C 750 405, 700 430, 650 430" stroke="#10b981" stroke-width="3" />
 
                         <!-- RIGHT: Input Files (2x Scaled Icons) -->
-                        <g transform="translate(830, 55)">
+                        <g transform="translate(790, 130)">
                             <rect x="0" y="0" width="340" height="120" class="demo-file-item-bg" />
                             <rect x="0" y="130" width="340" height="120" class="demo-file-item-bg" />
                             <rect x="0" y="260" width="340" height="120" class="demo-file-item-bg" />
@@ -248,25 +264,25 @@
                             <g transform="translate(15, 20)">
                                 <rect width="80" height="80" rx="14" fill="url(#icon-word)"/>
                                 <text x="40" y="50" font-family="sans-serif" font-size="36" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle">W</text>
-                                <text x="100" y="50" font-family="sans-serif" font-size="40" class="demo-text-main" dominant-baseline="middle">Document.docx</text>
+                                <text x="100" y="50" font-family="sans-serif" font-size="34" class="demo-text-main demo-file-name" dominant-baseline="middle">Document.docx</text>
                             </g>
                             <!-- Excel Icon & Text -->
                             <g transform="translate(15, 150)">
                                 <rect width="80" height="80" rx="14" fill="url(#icon-excel)"/>
                                 <text x="40" y="50" font-family="sans-serif" font-size="36" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle">X</text>
-                                <text x="100" y="50" font-family="sans-serif" font-size="40" class="demo-text-main" dominant-baseline="middle">Table.xlsx</text>
+                                <text x="100" y="50" font-family="sans-serif" font-size="34" class="demo-text-main demo-file-name" dominant-baseline="middle">Table.xlsx</text>
                             </g>
                             <!-- PPT Icon & Text -->
                             <g transform="translate(15, 280)">
                                 <rect width="80" height="80" rx="14" fill="url(#icon-ppt)"/>
                                 <text x="40" y="50" font-family="sans-serif" font-size="36" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle">P</text>
-                                <text x="100" y="50" font-family="sans-serif" font-size="40" class="demo-text-main" dominant-baseline="middle">Slides.pptx</text>
+                                <text x="100" y="50" font-family="sans-serif" font-size="34" class="demo-text-main demo-file-name" dominant-baseline="middle">Slides.pptx</text>
                             </g>
                             <!-- PDF Icon & Text -->
                             <g transform="translate(15, 410)">
                                 <rect width="80" height="80" rx="14" fill="url(#icon-pdf)"/>
                                 <text x="40" y="50" font-family="sans-serif" font-size="30" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle">PDF</text>
-                                <text x="100" y="50" font-family="sans-serif" font-size="40" class="demo-text-main" dominant-baseline="middle">Report.pdf</text>
+                                <text x="100" y="50" font-family="sans-serif" font-size="34" class="demo-text-main demo-file-name" dominant-baseline="middle">Report.pdf</text>
                             </g>
                         </g>
 
@@ -636,6 +652,6 @@
     </footer>
 
     <!-- JavaScript -->
-    <script src="./assets/js/main.js"></script>
+    <script src="./assets/js/main.js?v=20261204"></script>
 </body>
 </html>

@@ -3,28 +3,34 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>一键Markdown转换器 v0.7.0 - VS Code扩展</title>
-    <meta name="description" content="强大的VS Code文档转换扩展，支持 Word、Markdown、Excel、PDF 和 PowerPoint 转换，新增 Markdown 和 Word 一键输出纯文本">
+    <title>VS Code 文档转 Markdown 扩展｜一键 Markdown 转换器</title>
+    <meta name="description" content="在 VS Code 中将 Word、Excel、PDF 和 PowerPoint 转换为 Markdown 或纯文本。支持表格保留、多文件批量转换及页面、工作表和幻灯片导出。">
     <meta name="keywords" content="vscode扩展, markdown转换器, 一键转换器, word转markdown, markdown转word, word表格, markdown表格, excel转markdown, pdf转文本, powerpoint转markdown, 多选转换, 页面范围导出, 工作表导出">
     
     <!-- Open Graph Meta Tags -->
-    <meta property="og:title" content="一键Markdown转换器 v0.7.0 - VS Code扩展">
-    <meta property="og:description" content="新增 Markdown 和 Word 一键转换纯文本，便于直接用于 AI 调优与文档工作流">
-    <meta property="og:image" content="https://hddevteam.github.io/vscode-md-converter/assets/images/hero-banner.png">
+    <meta property="og:title" content="VS Code 文档转 Markdown 扩展｜一键 Markdown 转换器">
+    <meta property="og:description" content="在 VS Code 中将 Word、Excel、PDF 和 PowerPoint 转换为 Markdown 或纯文本。">
+    <meta property="og:image" content="https://hddevteam.github.io/vscode-md-converter/assets/images/og-image.png">
     <meta property="og:url" content="https://hddevteam.github.io/vscode-md-converter/zh-cn.html">
     <meta property="og:type" content="website">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:locale:alternate" content="en_US">
+    <link rel="canonical" href="https://hddevteam.github.io/vscode-md-converter/zh-cn.html">
+    <link rel="alternate" hreflang="en" href="https://hddevteam.github.io/vscode-md-converter/">
+    <link rel="alternate" hreflang="zh-CN" href="https://hddevteam.github.io/vscode-md-converter/zh-cn.html">
+    <link rel="alternate" hreflang="x-default" href="https://hddevteam.github.io/vscode-md-converter/">
     
     <!-- Twitter Card Meta Tags -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="一键Markdown转换器 v0.7.0 - VS Code扩展">
-    <meta name="twitter:description" content="Markdown 和 Word 现可一键转换为干净的纯文本文件">
-    <meta name="twitter:image" content="https://hddevteam.github.io/vscode-md-converter/assets/images/hero-banner.png">
+    <meta name="twitter:title" content="VS Code 文档转 Markdown 扩展｜一键 Markdown 转换器">
+    <meta name="twitter:description" content="在 VS Code 中将 Word、Excel、PDF 和 PowerPoint 转换为 Markdown 或纯文本。">
+    <meta name="twitter:image" content="https://hddevteam.github.io/vscode-md-converter/assets/images/og-image.png">
     
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="./assets/images/icon.png">
     
     <!-- CSS Styles -->
-    <link rel="stylesheet" href="./assets/css/style.css">
+    <link rel="stylesheet" href="./assets/css/style.css?v=20261204">
     
     <!-- Font Awesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -71,21 +77,27 @@
 </head>
 <body>
     <!-- Navigation -->
-    <nav class="navbar">
+    <nav class="navbar" aria-label="主导航">
         <div class="nav-container">
             <div class="nav-logo">
                 <img src="./assets/images/icon.png" alt="一键Markdown转换器Logo" class="nav-icon">
                 <span class="nav-title">一键Markdown转换器</span>
             </div>
-            <div class="nav-links">
+            <div class="nav-links" id="site-nav-links">
                 <a href="#features" class="nav-link">功能特色</a>
                 <a href="#installation" class="nav-link">安装指南</a>
                 <a href="#usage" class="nav-link">使用方法</a>
                 <a href="#support" class="nav-link">支持帮助</a>
-                <a href="./index.html" class="nav-link">English</a>
+                <a href="./index.html" class="nav-link nav-language-link">English</a>
                 <a href="https://github.com/hddevteam/vscode-md-converter" class="nav-link" target="_blank" rel="noopener noreferrer">
                     <i class="fab fa-github"></i> GitHub
                 </a>
+            </div>
+            <div class="mobile-nav-controls">
+                <a href="./index.html" class="mobile-language-switch">English</a>
+                <button class="nav-menu-toggle" type="button" aria-label="打开导航菜单" aria-controls="site-nav-links" aria-expanded="false">
+                    <i class="fas fa-bars" aria-hidden="true"></i>
+                </button>
             </div>
         </div>
     </nav>
@@ -102,8 +114,7 @@
                     <span class="highlight">一键</span>文档转Markdown
                 </h1>
                 <p class="hero-description">
-                    强大的VS Code扩展，只需一键即可将Word文档、Excel表格、PDF文件和PowerPoint演示文稿
-                    无缝转换为Markdown和文本格式。支持可靠的表格保留、革命性的多选转换、按页面导出、工作表选择、幻灯片导出、PDF转图片、高级表格提取、批量处理、多语言界面和智能文本优化。
+                    在 VS Code 中将 Word、Excel、PDF 和 PowerPoint 文件转换为 Markdown 或纯文本。保留表格，支持多文件转换，并可按需导出指定页面、工作表或幻灯片。
                 </p>
                 <div class="hero-buttons">
                     <a href="https://marketplace.visualstudio.com/items?itemName=luckyXmobile.document-md-converter" 
@@ -117,6 +128,7 @@
                         查看源码
                     </a>
                 </div>
+                <p class="hero-availability"><i class="fas fa-desktop" aria-hidden="true"></i> 需在桌面版 VS Code 中使用。</p>
                 <div class="hero-stats">
                     <div class="stat">
                         <div class="stat-number">4</div>
@@ -144,20 +156,21 @@
                             .demo-stream-1 { animation: dataStreamMove 8s infinite linear, showStream 8s infinite ease-in-out; }
                             .demo-stream-2 { animation: dataStreamMove 8s infinite linear, showStream 8s infinite ease-in-out; animation-delay: 0.1s; stroke-dasharray: 15 15; }
                             .demo-stream-3 { animation: dataStreamMove 8s infinite linear, showStream 8s infinite ease-in-out; animation-delay: 0.2s; stroke-dasharray: 5 10; }
-                            .demo-out-card { transform-origin: 250px 320px; animation: popCard 8s infinite cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+                            .demo-out-card { transform-box: fill-box; transform-origin: center; animation: popCard 8s infinite cubic-bezier(0.175, 0.885, 0.32, 1.275); }
                             .demo-code-lines { clip-path: inset(0 100% 0 0); animation: revealCode 8s infinite ease-out; }
                             .demo-text-main { fill: #f8fafc; }
+                            .demo-file-name { font-size: 34px; }
                             .demo-bg-vscode { fill: #1e1e1e; }
                             .demo-bg-vscode-light { fill: #252526; }
                             .demo-border-vscode { stroke: #333333; }
                             
-                            @keyframes selectBox { 0%, 15% { opacity: 0; height: 0; width: 0; } 15.5% { opacity: 1; height: 0; width: 350px; } 22%, 45% { opacity: 1; height: 530px; width: 350px; } 46%, 100% { opacity: 0; height: 530px; width: 350px; } }
-                            @keyframes fileHighlight { 0%, 20% { fill: transparent; } 22%, 45% { fill: rgba(255, 255, 255, 0.1); } 46%, 100% { fill: transparent; } }
-                            @keyframes cursorMove { 0%, 5% { transform: translate(1100px, 600px); opacity: 0; } 10% { transform: translate(950px, 400px); opacity: 1; } 15% { transform: translate(850px, 50px); opacity: 1; } 22% { transform: translate(1150px, 520px); opacity: 1; } 25% { transform: translate(1150px, 520px); opacity: 1; } 30% { transform: translate(600px, 40px); opacity: 1; } 33% { transform: translate(600px, 40px) scale(0.9); opacity: 1; } 35% { transform: translate(600px, 40px) scale(1); opacity: 1; } 40%, 100% { transform: translate(500px, -50px); opacity: 0; } }
-                            @keyframes cmdDrop { 0%, 28% { transform: translateY(-90px); opacity: 0; } 32%, 50% { transform: translateY(0px); opacity: 1; } 55%, 100% { transform: translateY(-90px); opacity: 0; } }
-                            @keyframes showStream { 0%, 40% { opacity: 0; } 42%, 48% { opacity: 1; } 52%, 100% { opacity: 0; } }
+                            @keyframes selectBox { 0%, 15% { opacity: 0; height: 0; width: 0; } 15.5% { opacity: 1; height: 0; width: 350px; } 22%, 42% { opacity: 1; height: 530px; width: 350px; } 45%, 100% { opacity: 0; height: 530px; width: 350px; } }
+                            @keyframes fileHighlight { 0%, 20% { fill: transparent; } 22%, 42% { fill: rgba(255, 255, 255, 0.1); } 45%, 100% { fill: transparent; } }
+                            @keyframes cursorMove { 0%, 5% { transform: translate(1100px, 600px); opacity: 0; } 10% { transform: translate(950px, 400px); opacity: 1; } 15% { transform: translate(850px, 190px); opacity: 1; } 22% { transform: translate(1115px, 590px); opacity: 1; } 25% { transform: translate(1115px, 590px); opacity: 1; } 30% { transform: translate(300px, 82px); opacity: 1; } 33% { transform: translate(300px, 82px) scale(0.9); opacity: 1; } 35% { transform: translate(300px, 82px) scale(1); opacity: 1; } 40%, 100% { transform: translate(500px, -50px); opacity: 0; } }
+                            @keyframes cmdDrop { 0%, 26% { transform: translate(30px, -150px); opacity: 0; } 30%, 40% { transform: translate(30px, 0); opacity: 1; } 44%, 100% { transform: translate(30px, -150px); opacity: 0; } }
+                            @keyframes showStream { 0%, 43% { opacity: 0; } 46%, 51% { opacity: 1; } 55%, 100% { opacity: 0; } }
                             @keyframes dataStreamMove { to { stroke-dashoffset: 400; } }
-                            @keyframes popCard { 0%, 48% { transform: scale(0.8) translateY(30px); opacity: 0; } 52%, 92% { transform: scale(1) translateY(0); opacity: 1; } 96%, 100% { transform: scale(0.9) translateY(20px); opacity: 0; } }
+                            @keyframes popCard { 0%, 55% { transform: translate(30px, 225px) scale(0.96) translateY(8px); opacity: 0; } 58%, 92% { transform: translate(30px, 225px) scale(1) translateY(0); opacity: 1; } 96%, 100% { transform: translate(30px, 225px) scale(0.96) translateY(8px); opacity: 0; } }
                             @keyframes revealCode { 0%, 55% { clip-path: inset(0 100% 0 0); } 65%, 92% { clip-path: inset(0 0 0 0); } 96%, 100% { clip-path: inset(0 100% 0 0); } }
                         </style>
                         <defs>
@@ -176,16 +189,16 @@
                         </defs>
                         
                         <!-- LEFT: Output Markdown Card -->
-                        <g class="demo-out-card" transform="translate(30, 60)">
-                            <rect width="480" height="530" rx="14" class="demo-bg-vscode demo-border-vscode" stroke-width="2" filter="url(#demo-shadow)"/>
-                            <rect width="480" height="50" rx="14" fill="#2d2d2d" />
-                            <rect y="35" width="480" height="15" fill="#2d2d2d" />
+                        <g class="demo-out-card">
+                            <rect width="600" height="400" rx="14" class="demo-bg-vscode demo-border-vscode" stroke-width="2" filter="url(#demo-shadow)"/>
+                            <rect width="600" height="50" rx="14" fill="#2d2d2d" />
+                            <rect y="35" width="600" height="15" fill="#2d2d2d" />
                             <rect x="20" y="12" width="28" height="28" rx="6" fill="#06b6d4" />
                             <text x="34" y="32" font-family="sans-serif" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">M⬇</text>
                             <text x="65" y="32" font-family="sans-serif" font-size="20" class="demo-text-main" font-weight="bold">文档.md</text>
 
-                            <rect x="15" y="65" width="220" height="445" rx="6" class="demo-bg-vscode-light" />
-                            <rect x="245" y="65" width="220" height="445" rx="6" fill="#ffffff" />
+                            <rect x="15" y="65" width="275" height="315" rx="6" class="demo-bg-vscode-light" />
+                            <rect x="305" y="65" width="280" height="315" rx="6" fill="#ffffff" />
 
                             <g class="demo-code-lines">
                                 <!-- Code Editor Left Side -->
@@ -206,39 +219,43 @@
                                 <rect x="25" y="310" width="140" height="4" rx="2" fill="#7a7a7a" />
                                 
                                 <!-- Rendered Preview Right Side -->
-                                <rect x="260" y="90" width="150" height="12" rx="3" fill="#1e293b" />
-                                <rect x="260" y="115" width="180" height="5" rx="2.5" fill="#94a3b8" />
-                                <rect x="260" y="127" width="150" height="5" rx="2.5" fill="#94a3b8" />
-                                <rect x="260" y="139" width="190" height="5" rx="2.5" fill="#94a3b8" />
+                                <rect x="320" y="90" width="150" height="12" rx="3" fill="#1e293b" />
+                                <rect x="320" y="115" width="180" height="5" rx="2.5" fill="#94a3b8" />
+                                <rect x="320" y="127" width="150" height="5" rx="2.5" fill="#94a3b8" />
+                                <rect x="320" y="139" width="190" height="5" rx="2.5" fill="#94a3b8" />
                                 
-                                <rect x="260" y="165" width="100" height="9" rx="3" fill="#1e293b" />
-                                <rect x="260" y="185" width="190" height="5" rx="2.5" fill="#94a3b8" />
-                                <rect x="260" y="197" width="130" height="5" rx="2.5" fill="#94a3b8" />
+                                <rect x="320" y="165" width="100" height="9" rx="3" fill="#1e293b" />
+                                <rect x="320" y="185" width="190" height="5" rx="2.5" fill="#94a3b8" />
+                                <rect x="320" y="197" width="130" height="5" rx="2.5" fill="#94a3b8" />
                                 
-                                <rect x="260" y="220" width="180" height="45" rx="4" fill="#cbd5e1" />
-                                <rect x="265" y="225" width="40" height="35" rx="2" fill="#475569" />
-                                <rect x="315" y="225" width="115" height="35" rx="2" fill="#f1f5f9" />
+                                <rect x="320" y="220" width="180" height="45" rx="4" fill="#cbd5e1" />
+                                <rect x="325" y="225" width="40" height="35" rx="2" fill="#475569" />
+                                <rect x="375" y="225" width="115" height="35" rx="2" fill="#f1f5f9" />
 
-                                <rect x="260" y="280" width="100" height="9" rx="3" fill="#1e293b" />
-                                <rect x="260" y="300" width="190" height="5" rx="2.5" fill="#94a3b8" />
-                                <rect x="260" y="312" width="150" height="5" rx="2.5" fill="#94a3b8" />
+                                <rect x="320" y="280" width="100" height="9" rx="3" fill="#1e293b" />
+                                <rect x="320" y="300" width="190" height="5" rx="2.5" fill="#94a3b8" />
+                                <rect x="320" y="312" width="150" height="5" rx="2.5" fill="#94a3b8" />
                             </g>
                         </g>
 
-                        <!-- COMMAND PALETTE IN CENTER -->
-                        <g class="demo-cmd-palette" transform="translate(350, 15)">
-                            <rect width="500" height="70" rx="12" class="demo-bg-vscode demo-border-vscode" stroke-width="2" filter="url(#demo-shadow)"/>
-                            <text x="30" y="45" font-family="monospace" font-size="28" fill="#06b6d4" font-weight="bold">></text>
-                            <text x="65" y="43" font-family="sans-serif" font-size="26" class="demo-text-main">一键转换为 Markdown...</text>
+                        <!-- CONTEXT MENU -->
+                        <g class="demo-cmd-palette">
+                            <rect width="690" height="126" rx="12" class="demo-bg-vscode demo-border-vscode" stroke-width="2" filter="url(#demo-shadow)"/>
+                            <rect width="690" height="46" rx="12" fill="#2d2d2d" />
+                            <rect y="34" width="690" height="12" fill="#2d2d2d" />
+                            <text x="22" y="31" font-family="monospace" font-size="25" fill="#06b6d4" font-weight="bold">›</text>
+                            <text x="50" y="31" font-family="sans-serif" font-size="25" class="demo-text-main" font-weight="bold">一键 Markdown 转换器</text>
+                            <rect x="8" y="54" width="674" height="60" rx="4" fill="#094771" />
+                            <text x="28" y="84" font-family="sans-serif" font-size="34" class="demo-text-main" dominant-baseline="middle">转换选中的文件为 Markdown</text>
                         </g>
 
                         <!-- DATA STREAM (Direction Right to Left) -->
-                        <path class="demo-data-stream demo-stream-1" d="M 830 320 C 730 200, 630 320, 520 320" stroke="url(#demo-primary-grad)" stroke-width="8" stroke-dasharray="15 25"/>
-                        <path class="demo-data-stream demo-stream-2" d="M 830 350 C 730 350, 630 360, 520 320" stroke="#06b6d4" stroke-width="5" />
-                        <path class="demo-data-stream demo-stream-3" d="M 830 380 C 730 450, 630 300, 520 320" stroke="#10b981" stroke-width="3" />
+                        <path class="demo-data-stream demo-stream-1" d="M 790 330 C 750 315, 700 430, 650 430" stroke="url(#demo-primary-grad)" stroke-width="8" stroke-dasharray="15 25"/>
+                        <path class="demo-data-stream demo-stream-2" d="M 790 360 C 750 360, 700 430, 650 430" stroke="#06b6d4" stroke-width="5" />
+                        <path class="demo-data-stream demo-stream-3" d="M 790 390 C 750 405, 700 430, 650 430" stroke="#10b981" stroke-width="3" />
 
                         <!-- RIGHT: Input Files (2x Scaled Icons) -->
-                        <g transform="translate(830, 55)">
+                        <g transform="translate(790, 130)">
                             <rect x="0" y="0" width="340" height="120" class="demo-file-item-bg" />
                             <rect x="0" y="130" width="340" height="120" class="demo-file-item-bg" />
                             <rect x="0" y="260" width="340" height="120" class="demo-file-item-bg" />
@@ -250,25 +267,25 @@
                             <g transform="translate(15, 20)">
                                 <rect width="80" height="80" rx="14" fill="url(#icon-word)"/>
                                 <text x="40" y="50" font-family="sans-serif" font-size="36" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle">W</text>
-                                <text x="100" y="50" font-family="sans-serif" font-size="40" class="demo-text-main" dominant-baseline="middle">文档.docx</text>
+                                <text x="100" y="50" font-family="sans-serif" font-size="34" class="demo-text-main demo-file-name" dominant-baseline="middle">文档.docx</text>
                             </g>
                             <!-- Excel Icon & Text -->
                             <g transform="translate(15, 150)">
                                 <rect width="80" height="80" rx="14" fill="url(#icon-excel)"/>
                                 <text x="40" y="50" font-family="sans-serif" font-size="36" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle">X</text>
-                                <text x="100" y="50" font-family="sans-serif" font-size="40" class="demo-text-main" dominant-baseline="middle">表格.xlsx</text>
+                                <text x="100" y="50" font-family="sans-serif" font-size="34" class="demo-text-main demo-file-name" dominant-baseline="middle">表格.xlsx</text>
                             </g>
                             <!-- PPT Icon & Text -->
                             <g transform="translate(15, 280)">
                                 <rect width="80" height="80" rx="14" fill="url(#icon-ppt)"/>
                                 <text x="40" y="50" font-family="sans-serif" font-size="36" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle">P</text>
-                                <text x="100" y="50" font-family="sans-serif" font-size="40" class="demo-text-main" dominant-baseline="middle">幻灯片.pptx</text>
+                                <text x="100" y="50" font-family="sans-serif" font-size="34" class="demo-text-main demo-file-name" dominant-baseline="middle">幻灯片.pptx</text>
                             </g>
                             <!-- PDF Icon & Text -->
                             <g transform="translate(15, 410)">
                                 <rect width="80" height="80" rx="14" fill="url(#icon-pdf)"/>
                                 <text x="40" y="50" font-family="sans-serif" font-size="30" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle">PDF</text>
-                                <text x="100" y="50" font-family="sans-serif" font-size="40" class="demo-text-main" dominant-baseline="middle">报告.pdf</text>
+                                <text x="100" y="50" font-family="sans-serif" font-size="34" class="demo-text-main demo-file-name" dominant-baseline="middle">报告.pdf</text>
                             </g>
                         </g>
 
@@ -652,6 +669,6 @@
     </footer>
 
     <!-- JavaScript -->
-    <script src="./assets/js/main.js"></script>
+    <script src="./assets/js/main.js?v=20261204"></script>
 </body>
 </html>

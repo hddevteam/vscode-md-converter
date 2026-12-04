@@ -15,6 +15,42 @@
     function initializeNavigation() {
         const navbar = document.querySelector('.navbar');
         const navLinks = document.querySelectorAll('.nav-link');
+        const navLinksContainer = document.querySelector('.nav-links');
+        const menuToggle = document.querySelector('.nav-menu-toggle');
+
+        function closeMobileMenu() {
+            if (!navLinksContainer || !menuToggle) return;
+            navLinksContainer.classList.remove('is-open');
+            menuToggle.setAttribute('aria-expanded', 'false');
+            menuToggle.setAttribute('aria-label', document.documentElement.lang === 'zh-CN' ? '打开导航菜单' : 'Open navigation menu');
+            menuToggle.innerHTML = '<i class="fas fa-bars" aria-hidden="true"></i>';
+        }
+
+        if (navLinksContainer && menuToggle) {
+            menuToggle.addEventListener('click', function() {
+                const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+                navLinksContainer.classList.toggle('is-open', !isOpen);
+                menuToggle.setAttribute('aria-expanded', String(!isOpen));
+                menuToggle.setAttribute('aria-label', document.documentElement.lang === 'zh-CN'
+                    ? (isOpen ? '打开导航菜单' : '关闭导航菜单')
+                    : (isOpen ? 'Open navigation menu' : 'Close navigation menu'));
+                menuToggle.innerHTML = `<i class="fas fa-${isOpen ? 'bars' : 'times'}" aria-hidden="true"></i>`;
+            });
+
+            menuToggle.addEventListener('keydown', function(event) {
+                if (event.key === 'Escape') closeMobileMenu();
+            });
+
+            document.addEventListener('keydown', function(event) {
+                if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
+                    closeMobileMenu();
+                    menuToggle.focus();
+                }
+            });
+
+            navLinks.forEach(link => link.addEventListener('click', closeMobileMenu));
+            window.matchMedia('(min-width: 769px)').addEventListener('change', closeMobileMenu);
+        }
         
         // Navbar scroll effect
         window.addEventListener('scroll', function() {
