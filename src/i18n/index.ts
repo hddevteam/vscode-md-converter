@@ -20,6 +20,7 @@ export interface Messages {
     convertExcelToMarkdown: string;
     convertExcelToCsv: string;
     convertPdfToText: string;
+    convertPdfToMarkdown: string;
     convertPdfToImage: string;
     convertPowerPointToMarkdown: string;
     convertMarkdownToWord: string;
@@ -245,6 +246,7 @@ export interface Messages {
     outputFormatCsv: string;
     worksheetConversionComplete: string;
     worksheetsConversionComplete: string;
+    images: string;
   };
 
   // PDF conversion specific messages
@@ -261,6 +263,13 @@ export interface Messages {
     convertedFrom: string;
     cannotReadFile: string;
     cannotParseFile: string;
+  };
+
+  pdfMarkdown: {
+    toolNotFound: string;
+    imagesByPage: string;
+    page: string;
+    imageAlt: string;
   };
 
   // PDF to Image conversion specific messages

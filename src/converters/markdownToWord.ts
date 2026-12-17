@@ -13,7 +13,8 @@ import {
   HeadingLevel,
   WidthType,
   Packer,
-  PrettifyType
+  PrettifyType,
+  ImageRun
 } from 'docx';
 import { ConversionResult, ConversionOptions, MarkdownInfoConfig, SupportedFileType } from '../types';
 import { FileUtils } from '../utils/fileUtils';
@@ -41,6 +42,22 @@ enum TokenType {
   HorizontalRule = 'horizontal_rule',
   Image = 'image',
   Link = 'link'
+}
+
+type MarkdownImageFormat = 'png' | 'jpg' | 'gif' | 'bmp';
+
+interface MarkdownImageMetadata {
+  source: string;
+  altText: string;
+  data?: Buffer;
+  format?: MarkdownImageFormat;
+  width?: number;
+  height?: number;
+}
+
+interface ImageDimensions {
+  width: number;
+  height: number;
 }
 
 /**
@@ -153,7 +170,7 @@ export class MarkdownToWordConverter {
         // End any active ordered list in this quote before entering a nested quote.
         currentOrderedListInstance = undefined;
 
-        const innerTokens = this.parseMarkdown(token.content);
+        const innerTokens = token.metadata?.nestedTokens || this.parseMarkdown(token.content);
         const nestedQuoteElements = this.tokensToDocxElementsInBlockquote(innerTokens, ctx);
         if (nestedQuoteElements.length > 0) {
           elements.push(...nestedQuoteElements);
@@ -447,6 +464,7 @@ export class MarkdownToWordConverter {
   ): Promise<Document> {
     // Parse markdown content
     const tokens = this.parseMarkdown(markdownContent);
+    await this.resolveMarkdownImages(tokens, filePath, diagnostics);
     diagnostics?.push(...this.getMarkdownTokenDiagnostics(tokens));
 
     // Convert tokens to docx elements
@@ -653,6 +671,13 @@ export class MarkdownToWordConverter {
         continue;
       }
 
+      const imageToken = this.parseMarkdownImage(trimmed);
+      if (imageToken) {
+        tokens.push(imageToken);
+        i++;
+        continue;
+      }
+
       // Table detection
       if (trimmed.includes('|')) {
         const table = this.parseTable(lines, i);
@@ -708,6 +733,186 @@ export class MarkdownToWordConverter {
     }
 
     return tokens;
+  }
+
+  private static parseMarkdownImage(line: string): MarkdownToken | undefined {
+    const match = line.match(/^!\[([^\]]*)\]\(\s*(?:<([^<>]+)>|(\S+?))(?:\s+["'][^"']*["'])?\s*\)$/);
+    if (!match) {
+      return undefined;
+    }
+
+    return {
+      type: TokenType.Image,
+      content: line,
+      metadata: {
+        source: (match[2] || match[3] || '').replace(/\\([ ()])/g, '$1'),
+        altText: match[1]
+      } satisfies MarkdownImageMetadata
+    };
+  }
+
+  private static async resolveMarkdownImages(
+    tokens: MarkdownToken[],
+    markdownPath: string,
+    diagnostics?: string[]
+  ): Promise<void> {
+    for (const token of tokens) {
+      if (token.type === TokenType.Blockquote) {
+        const nestedTokens = this.parseMarkdown(token.content);
+        await this.resolveMarkdownImages(nestedTokens, markdownPath, diagnostics);
+        token.metadata = { ...token.metadata, nestedTokens };
+        continue;
+      }
+
+      if (token.type !== TokenType.Image) {
+        continue;
+      }
+
+      const image = token.metadata as MarkdownImageMetadata;
+      const source = this.decodeMarkdownImagePath(image.source);
+
+      if (/^(?:https?:)?\/\//i.test(source) || /^data:/i.test(source)) {
+        this.warnImageNotEmbedded(source, 'Only local image files are supported');
+        diagnostics?.push(`Image not embedded: ${source} (remote and data URLs are not supported)`);
+        continue;
+      }
+
+      const imagePath = path.isAbsolute(source)
+        ? source
+        : path.resolve(path.dirname(markdownPath), source);
+
+      try {
+        const data = await fs.readFile(imagePath);
+        const format = this.detectImageFormat(data);
+        const dimensions = format ? this.getImageDimensions(data, format) : undefined;
+
+        if (!format || !dimensions) {
+          this.warnImageNotEmbedded(source, 'Unsupported or invalid image format');
+          diagnostics?.push(`Image not embedded: ${source} (unsupported or invalid image format)`);
+          continue;
+        }
+
+        const fitted = this.fitImageDimensions(dimensions);
+        image.data = data;
+        image.format = format;
+        image.width = fitted.width;
+        image.height = fitted.height;
+      } catch (error) {
+        const message = error instanceof Error ? error.message : String(error);
+        this.warnImageNotEmbedded(source, message);
+        diagnostics?.push(`Image not embedded: ${source} (${message})`);
+      }
+    }
+  }
+
+  private static decodeMarkdownImagePath(source: string): string {
+    try {
+      return decodeURIComponent(source);
+    } catch {
+      return source;
+    }
+  }
+
+  private static detectImageFormat(data: Buffer): MarkdownImageFormat | undefined {
+    if (data.length >= 8 && data.subarray(0, 8).equals(Buffer.from('89504e470d0a1a0a', 'hex'))) {
+      return 'png';
+    }
+
+    if (data.length >= 3 && data[0] === 0xff && data[1] === 0xd8 && data[2] === 0xff) {
+      return 'jpg';
+    }
+
+    if (data.length >= 6 && (data.toString('ascii', 0, 6) === 'GIF87a' || data.toString('ascii', 0, 6) === 'GIF89a')) {
+      return 'gif';
+    }
+
+    if (data.length >= 2 && data.toString('ascii', 0, 2) === 'BM') {
+      return 'bmp';
+    }
+
+    return undefined;
+  }
+
+  private static getImageDimensions(data: Buffer, format: MarkdownImageFormat): ImageDimensions | undefined {
+    let dimensions: ImageDimensions | undefined;
+
+    if (format === 'png' && data.length >= 24) {
+      dimensions = {
+        width: data.readUInt32BE(16),
+        height: data.readUInt32BE(20)
+      };
+    } else if (format === 'gif' && data.length >= 10) {
+      dimensions = {
+        width: data.readUInt16LE(6),
+        height: data.readUInt16LE(8)
+      };
+    } else if (format === 'bmp' && data.length >= 26) {
+      dimensions = {
+        width: Math.abs(data.readInt32LE(18)),
+        height: Math.abs(data.readInt32LE(22))
+      };
+    } else if (format === 'jpg') {
+      dimensions = this.getJpegDimensions(data);
+    }
+
+    if (!dimensions || dimensions.width <= 0 || dimensions.height <= 0) {
+      return undefined;
+    }
+
+    return dimensions;
+  }
+
+  private static getJpegDimensions(data: Buffer): ImageDimensions | undefined {
+    const frameMarkers = new Set([0xc0, 0xc1, 0xc2, 0xc3, 0xc5, 0xc6, 0xc7, 0xc9, 0xca, 0xcb, 0xcd, 0xce, 0xcf]);
+    let offset = 2;
+
+    while (offset + 3 < data.length) {
+      if (data[offset] !== 0xff) {
+        offset++;
+        continue;
+      }
+
+      const marker = data[offset + 1];
+      if (marker === 0xd9 || marker === 0xda) {
+        break;
+      }
+
+      if (marker === 0xd8 || marker === 0x01 || (marker >= 0xd0 && marker <= 0xd7)) {
+        offset += 2;
+        continue;
+      }
+
+      const segmentLength = data.readUInt16BE(offset + 2);
+      if (segmentLength < 2 || offset + segmentLength + 2 > data.length) {
+        return undefined;
+      }
+
+      if (frameMarkers.has(marker) && segmentLength >= 7) {
+        return {
+          height: data.readUInt16BE(offset + 5),
+          width: data.readUInt16BE(offset + 7)
+        };
+      }
+
+      offset += segmentLength + 2;
+    }
+
+    return undefined;
+  }
+
+  private static fitImageDimensions(dimensions: ImageDimensions): ImageDimensions {
+    const maxWidth = 500;
+    const maxHeight = 650;
+    const scale = Math.min(1, maxWidth / dimensions.width, maxHeight / dimensions.height);
+
+    return {
+      width: Math.max(1, Math.round(dimensions.width * scale)),
+      height: Math.max(1, Math.round(dimensions.height * scale))
+    };
+  }
+
+  private static warnImageNotEmbedded(source: string, reason: string): void {
+    console.warn(`[MarkdownToWord] Image not embedded (${source}): ${reason}`);
   }
 
   /**
@@ -980,6 +1185,7 @@ export class MarkdownToWordConverter {
       // Check if this line starts a new block element
       const startsNewBlock =
         /^#{1,6}\s|^```|^\d+\.|^[\-\+\*]\s|^>/.test(line) ||
+        this.parseMarkdownImage(line) !== undefined ||
         (i > startIndex && line.startsWith('|'));
 
       if (startsNewBlock) {
@@ -1012,7 +1218,7 @@ export class MarkdownToWordConverter {
         // End any active ordered list in main flow before entering a quote.
         currentOrderedListInstance = undefined;
 
-        const innerTokens = this.parseMarkdown(token.content);
+        const innerTokens = token.metadata?.nestedTokens || this.parseMarkdown(token.content);
         const quoteElements = this.tokensToDocxElementsInBlockquote(innerTokens, numberingContext);
         if (quoteElements.length > 0) {
           elements.push(...quoteElements);
@@ -1100,6 +1306,31 @@ export class MarkdownToWordConverter {
     const content = this.parseInlineFormatting(token.content);
 
     switch (token.type) {
+      case TokenType.Image: {
+        const image = token.metadata as MarkdownImageMetadata;
+        if (!image.data || !image.format || !image.width || !image.height) {
+          return new Paragraph({
+            children: [new TextRun(token.content)],
+            spacing: { after: 200 }
+          });
+        }
+
+        return new Paragraph({
+          children: [
+            new ImageRun({
+              type: image.format,
+              data: image.data,
+              transformation: { width: image.width, height: image.height },
+              altText: {
+                name: image.altText || path.basename(image.source),
+                description: image.altText
+              }
+            })
+          ],
+          spacing: { before: 100, after: 200 }
+        });
+      }
+
       case TokenType.Heading1:
         return new Paragraph({
           text: token.content,
@@ -1160,7 +1391,7 @@ export class MarkdownToWordConverter {
 
       case TokenType.Blockquote: {
         // Re-parse quote content as markdown and apply quote style to each element.
-        const innerTokens = this.parseMarkdown(token.content);
+        const innerTokens = token.metadata?.nestedTokens || this.parseMarkdown(token.content);
         return this.tokensToDocxElementsInBlockquote(innerTokens, { nextOrderedInstance: 0 });
       }
 

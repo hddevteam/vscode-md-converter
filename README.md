@@ -13,13 +13,27 @@ A powerful VS Code extension for converting various document formats to Markdown
 - **Word Documents** (.docx, .doc) → Plain Text (.txt)
 - **Excel Spreadsheets** (.xlsx, .xls, .csv) → Markdown Tables
 - **Excel Spreadsheets** (.xlsx, .xls) → CSV Files
+- **PDF Documents** (.pdf) → Markdown with embedded-image links *(requires Poppler `pdfimages`)*
 - **PDF Documents** (.pdf) → Text Files
 - **PDF Documents** (.pdf) → PNG Images *(requires poppler-utils)*
 - **PowerPoint Presentations** (.pptx, .ppt) → Markdown
 
+### 🆕 v0.8.0 Highlights
+- **✅ Image attachments across formats** - Markdown/Word, XLSX, and PPTX conversions now preserve or export supported embedded images using relative Markdown links and sibling `_images` folders.
+- **✅ PDF to Markdown with images** - Extract PDF text and link embedded images by page. The existing PDF-to-Text command remains unchanged.
+- **📦 Real-file coverage** - Added image-bearing XLSX, PPTX, and PDF fixtures for end-to-end conversion tests.
+
 ### 🆕 v0.7.0 Highlights
 - **✅ Markdown to Plain Text** - Strip Markdown formatting while preserving readable content and code for AI and document workflows.
 - **✅ Word to Plain Text** - Extract Word document text directly into clean `.txt` files.
+
+### 🖼️ Image Attachments
+- **Markdown to Word** embeds standalone local PNG, JPEG, GIF, and BMP images. Missing or unsupported image references remain visible in the document as Markdown text.
+- **DOCX to Markdown** extracts embedded pictures beside the `.md` output in a `<document-name>_images` folder and links them with relative Markdown paths.
+- **XLSX to Markdown** extracts worksheet pictures and links them with their cell positions; **PPTX to Markdown** links pictures under their slide. Both use a sibling `<document-name>_images` folder.
+- **PDF to Markdown** extracts embedded images by page to a sibling folder and links them; the existing PDF-to-Text command remains unchanged.
+- Image extraction is supported for `.xlsx` and `.pptx`; legacy `.xls` and `.ppt` images are not extracted. PDF extraction requires Poppler's `pdfimages`.
+- Markdown-to-Word image input is limited to standalone local image lines; remote images, data URLs, and mixed inline images are not supported.
 
 ### 🆕 v0.6.0 Highlights
 - **✅ Markdown to Word List Numbering** - Indented continuation text stays with its ordered list item, so subsequent items no longer restart at 1.
@@ -118,6 +132,7 @@ npm run compile
 - `Convert Excel to Markdown` - Convert Excel files to Markdown tables
 - `Convert Excel to CSV` - Convert Excel files to CSV format
 - `Convert PDF to Text` - Convert PDF to text files
+- `Convert PDF to Markdown with Images` - Extract PDF text and link embedded images by page *(requires Poppler `pdfimages`)*
 - `Convert PDF to Images` - Convert PDF pages to PNG images *(requires poppler-utils)*
 - `Convert PowerPoint to Markdown` - Convert PowerPoint presentations to Markdown
 - `Extract Word Tables to CSV` - Extract tables from Word documents to CSV format
@@ -141,7 +156,7 @@ npm run compile
   - Ordered and unordered lists with nesting
   - Tables with alignment support
   - Blockquotes and horizontal rules
-  - Links and images
+  - Standalone local PNG, JPEG, GIF, and BMP images embedded in Word documents
 - **Professional Output**:
   - Clean Word document (.docx) structure
   - Proper formatting preservation
@@ -167,8 +182,13 @@ npm run compile
 - Preserve text formatting (bold, italic, etc.)
 - Convert heading levels
 - Handle lists and tables
+- Extract DOCX pictures to a linked `<document-name>_images` folder beside the Markdown output
 - Support .docx and .doc formats
 - Smart timeout handling (prevents .doc file freezing)
+
+### PDF to Markdown
+- Preserves extracted PDF text and adds links to embedded images grouped by page.
+- Saves images in a sibling `<document-name>_images` directory; requires Poppler `pdfimages`.
 
 ### Plain Text Conversion
 - Remove Markdown headings, emphasis, links, images, lists, blockquote markers, code fences, and table syntax
@@ -255,7 +275,7 @@ Supported language features:
 All converted files are saved in the same directory as the original files with appropriate formats:
 - Word → `.md` files
 - Excel → `.md` files (with tables)
-- PDF → `.txt` files
+- PDF → `.md` files (text and embedded-image links) or `.txt` files
 
 ## 🚀 Latest Features (v0.6.0)
 

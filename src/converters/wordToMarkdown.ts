@@ -6,6 +6,13 @@ import { ConversionResult, ConversionOptions, MarkdownInfoConfig } from '../type
 import { FileUtils } from '../utils/fileUtils';
 import { MarkdownInfoBlockGenerator, DocumentMetadata, ConversionWarning } from './markdownInfoBlockGenerator';
 
+class ImageAttachmentExportError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = 'ImageAttachmentExportError';
+  }
+}
+
 export class WordToMarkdownConverter {
   private static readonly tableCellLineBreakPlaceholder = '%%WORD_TABLE_CELL_BREAK%%';
 
@@ -57,26 +64,51 @@ export class WordToMarkdownConverter {
    */
   private static async convertDocxToMarkdown(
     inputPath: string,
+    outputPath: string,
     markdownConfig: MarkdownInfoConfig,
     metadata: DocumentMetadata,
     warnings: ConversionWarning[]
   ): Promise<string> {
     const buffer = await fs.readFile(inputPath);
-    
+    const outputDirectory = path.dirname(outputPath);
+    const imageDirectory = path.join(
+      outputDirectory,
+      `${path.basename(outputPath, path.extname(outputPath))}_images`
+    );
+    let imageIndex = 0;
+    let imageAttachmentExportError: ImageAttachmentExportError | undefined;
+
     // Use mammoth conversion options for better output control
-    const options = {
+    const options: mammoth.MammothOptions = {
       styleMap: "p[style-name='Heading 1'] => h1:fresh\np[style-name='Heading 2'] => h2:fresh\np[style-name='Heading 3'] => h3:fresh\np[style-name='Heading 4'] => h4:fresh\np[style-name='Heading 5'] => h5:fresh\np[style-name='Heading 6'] => h6:fresh\nr[style-name='Strong'] => strong\nr[style-name='Emphasis'] => em",
       ignoreEmptyParagraphs: true,
-      convertImage: (image: any) => {
-        // Convert images to base64 format
-        return {
-          src: `data:${image.contentType};base64,${image.buffer.toString('base64')}`,
-          altText: image.altText || 'Image'
-        };
-      }
+      convertImage: mammoth.images.imgElement(async image => {
+        const imagePath = path.join(imageDirectory, `image-${++imageIndex}${this.getImageFileExtension(image.contentType)}`);
+
+        try {
+          await fs.mkdir(imageDirectory, { recursive: true });
+          await fs.writeFile(imagePath, await image.readAsBuffer());
+        } catch (error) {
+          const message = error instanceof Error ? error.message : String(error);
+          imageAttachmentExportError = new ImageAttachmentExportError(
+            `Failed to export image attachment ${imagePath}: ${message}`
+          );
+          throw imageAttachmentExportError;
+        }
+
+        const relativePath = path.relative(outputDirectory, imagePath)
+          .split(path.sep)
+          .map(segment => encodeURIComponent(segment))
+          .join('/');
+
+        return { src: relativePath };
+      })
     };
     
     const result = await mammoth.convertToHtml({ buffer }, options);
+    if (imageAttachmentExportError) {
+      throw imageAttachmentExportError;
+    }
     
     // Collect conversion warnings
     if (result.messages.length > 0) {
@@ -124,11 +156,36 @@ export class WordToMarkdownConverter {
     return markdown;
   }
 
+  private static getImageFileExtension(contentType: string): string {
+    const normalizedContentType = contentType.toLowerCase().split(';', 1)[0].trim();
+    const extensions: Record<string, string> = {
+      'image/png': '.png',
+      'image/x-png': '.png',
+      'image/jpeg': '.jpg',
+      'image/jpg': '.jpg',
+      'image/gif': '.gif',
+      'image/bmp': '.bmp',
+      'image/tiff': '.tif',
+      'image/svg+xml': '.svg',
+      'image/x-emf': '.emf',
+      'image/x-wmf': '.wmf'
+    };
+
+    const knownExtension = extensions[normalizedContentType];
+    if (knownExtension) {
+      return knownExtension;
+    }
+
+    const subtype = /^image\/([a-z0-9.+-]+)$/.exec(normalizedContentType)?.[1];
+    const safeExtension = subtype?.split('+', 1)[0].replace(/[^a-z0-9]/g, '');
+    return safeExtension ? `.${safeExtension}` : '.bin';
+  }
+
   /**
    * Convert basic HTML to Markdown
    */
   private static convertHtmlToMarkdown(html: string): string {
-    let markdown = html;
+    let markdown = this.convertHtmlImagesToMarkdown(html);
     
     // Convert headers
     markdown = markdown.replace(/<h([1-6])[^>]*>(.*?)<\/h[1-6]>/gi, (match, level, content) => {
@@ -179,6 +236,23 @@ export class WordToMarkdownConverter {
     markdown = markdown.replace(/\n\s*\n\s*\n/g, '\n\n');
     
     return markdown.trim();
+  }
+
+  private static convertHtmlImagesToMarkdown(html: string): string {
+    return html.replace(/<img\b([^>]*)>/gi, (_match: string, attributes: string) => {
+      const sourceMatch = attributes.match(/\bsrc\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i);
+      if (!sourceMatch) {
+        return '';
+      }
+
+      const altMatch = attributes.match(/\balt\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i);
+      const source = this.decodeHtmlEntities(sourceMatch[1] || sourceMatch[2] || sourceMatch[3] || '');
+      const altText = this.decodeHtmlEntities(altMatch?.[1] || altMatch?.[2] || altMatch?.[3] || '')
+        .replace(/\\/g, '\\\\')
+        .replace(/\]/g, '\\]');
+
+      return `![${altText}](${source})`;
+    });
   }
 
   /**
@@ -327,6 +401,10 @@ export class WordToMarkdownConverter {
 
       // Prepare conversion warnings
       const warnings: ConversionWarning[] = [];
+
+      const config = FileUtils.getConfig();
+      const outputDir = options?.outputDirectory || config.outputDirectory || path.dirname(inputPath);
+      const outputPath = FileUtils.generateOutputPath(inputPath, '.md', outputDir);
       
       let markdown = '';
       
@@ -425,8 +503,12 @@ export class WordToMarkdownConverter {
       } else {
         // Handle .docx files
         try {
-          markdown += await this.convertDocxToMarkdown(inputPath, markdownConfig, metadata, warnings);
+          markdown += await this.convertDocxToMarkdown(inputPath, outputPath, markdownConfig, metadata, warnings);
         } catch (docxError) {
+          if (docxError instanceof ImageAttachmentExportError) {
+            throw docxError;
+          }
+
           warnings.push({
             type: 'error',
             message: I18n.t('word.processingDocxError', docxError instanceof Error ? docxError.message : I18n.t('error.unknownError'))
@@ -439,11 +521,6 @@ export class WordToMarkdownConverter {
           markdown += `${I18n.t('word.checkValidDocument')}\n`;
         }
       }
-
-      // Generate output path
-      const config = FileUtils.getConfig();
-      const outputDir = options?.outputDirectory || config.outputDirectory || path.dirname(inputPath);
-      const outputPath = FileUtils.generateOutputPath(inputPath, '.md', outputDir);
 
       // Save Markdown file
       await FileUtils.writeFile(outputPath, markdown);

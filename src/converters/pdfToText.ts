@@ -53,6 +53,12 @@ function getPdfParse(): any {
 }
 
 export class PdfToTextConverter {
+  static async parsePdfData(inputPath: string): Promise<import('pdf-parse').PDFData> {
+    const dataBuffer = await fs.readFile(inputPath);
+    const parser = getPdfParse();
+    return parser(dataBuffer, { max: 0 });
+  }
+
   /**
    * Convert PDF file to text format
    */
@@ -137,7 +143,7 @@ export class PdfToTextConverter {
   /**
    * Format PDF text for better readability
    */
-  private static formatPdfText(pdfData: import('pdf-parse').PDFData): string {
+  static formatPdfText(pdfData: import('pdf-parse').PDFData): string {
     const { text, numpages, info } = pdfData;
     const filename = info?.Title || 'Unnamed PDF';
     

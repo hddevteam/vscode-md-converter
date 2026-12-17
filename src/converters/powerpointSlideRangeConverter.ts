@@ -6,6 +6,7 @@ import { ConversionResult, ConversionOptions } from '../types';
 import { FileUtils } from '../utils/fileUtils';
 import { I18n } from '../i18n';
 import { PageRangeSelector, PageRangeResult } from '../ui/pageRangeSelector';
+import { exportPowerPointSlideImages, formatPowerPointImageLinks } from './powerpointImageAssets';
 
 /**
  * PowerPoint slide range conversion result
@@ -253,6 +254,14 @@ export class PowerPointSlideRangeConverter {
             } else {
               markdown += `*${I18n.t('powerpoint.emptySlide')}*\n`;
             }
+
+            const imageLinks = await exportPowerPointSlideImages(
+              zip,
+              allSlideFiles[slideIndex],
+              outputPath,
+              slideNumber
+            );
+            markdown += `\n${formatPowerPointImageLinks(imageLinks)}`;
             
             // Add notes if available
             if (slideIndex < notesFiles.length) {
@@ -318,6 +327,8 @@ export class PowerPointSlideRangeConverter {
 
             const slideContent = await slideFile.async('text');
             const slideTitle = this.extractSlideTitle(slideContent);
+            const slideFileName = `${fileNameWithoutExt}_slide-${slideNumber}.md`;
+            const slideFilePath = path.join(outputDir, slideFileName);
             
             // Create individual slide markdown
             let slideMarkdown = this.createMarkdownHeader(
@@ -334,6 +345,14 @@ export class PowerPointSlideRangeConverter {
             } else {
               slideMarkdown += `*${I18n.t('powerpoint.emptySlide')}*\n`;
             }
+
+            const imageLinks = await exportPowerPointSlideImages(
+              zip,
+              allSlideFiles[slideIndex],
+              slideFilePath,
+              slideNumber
+            );
+            slideMarkdown += `\n${formatPowerPointImageLinks(imageLinks)}`;
             
             // Add notes if available
             if (slideIndex < notesFiles.length) {
@@ -349,8 +368,6 @@ export class PowerPointSlideRangeConverter {
             }
             
             // Write individual slide file
-            const slideFileName = `${fileNameWithoutExt}_slide-${slideNumber}.md`;
-            const slideFilePath = path.join(outputDir, slideFileName);
             await FileUtils.writeFile(slideFilePath, slideMarkdown);
 
             slideResults.push({

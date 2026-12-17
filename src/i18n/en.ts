@@ -17,6 +17,7 @@ export const EnglishMessages: Messages = {
     convertExcelToMarkdown: 'Convert Excel to Markdown',
     convertExcelToCsv: 'Convert Excel to CSV',
     convertPdfToText: 'Convert PDF to Text',
+    convertPdfToMarkdown: 'Convert PDF to Markdown with Images',
     convertPdfToImage: 'Convert PDF to Images',
     convertPowerPointToMarkdown: 'Convert PowerPoint to Markdown',
     convertMarkdownToWord: 'Convert Markdown to Word',
@@ -241,7 +242,8 @@ export const EnglishMessages: Messages = {
     outputFormatMarkdown: 'Markdown (.md)',
     outputFormatCsv: 'CSV (.csv)',
     worksheetConversionComplete: 'Worksheet conversion completed',
-    worksheetsConversionComplete: 'Worksheets conversion completed'
+    worksheetsConversionComplete: 'Worksheets conversion completed',
+    images: 'Images'
   },
 
   // PDF conversion specific messages
@@ -258,6 +260,13 @@ export const EnglishMessages: Messages = {
     convertedFrom: '*Converted from: {0}*',
     cannotReadFile: 'Cannot read PDF file: {0}',
     cannotParseFile: 'Cannot parse PDF file: {0}'
+  },
+
+  pdfMarkdown: {
+    toolNotFound: 'The Poppler pdfimages utility is required to extract embedded PDF images.',
+    imagesByPage: 'Embedded Images by Page',
+    page: 'Page {0}',
+    imageAlt: 'Page {0} image {1}'
   },
 
   // PDF to Image conversion specific messages

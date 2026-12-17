@@ -13,13 +13,27 @@
 - **Word文档** (.docx, .doc) → 纯文本 (.txt)
 - **Excel表格** (.xlsx, .xls, .csv) → Markdown表格
 - **Excel表格** (.xlsx, .xls) → CSV文件
+- **PDF文档** (.pdf) → 含内嵌图片链接的 Markdown *(需要 Poppler `pdfimages`)*
 - **PDF文档** (.pdf) → 文本文件
 - **PDF文档** (.pdf) → PNG图片 *(需要poppler-utils工具)*
 - **PowerPoint演示文稿** (.pptx, .ppt) → Markdown
 
+### 🆕 v0.8.0 亮点
+- **✅ 多格式图片附件支持** - Markdown/Word、XLSX 和 PPTX 转换会保留或导出内嵌图片，并使用相对 Markdown 链接和同级 `_images` 文件夹。
+- **✅ PDF 转 Markdown（含图片）** - 提取 PDF 文本，并按页链接内嵌图片；原有 PDF 转文本命令保持不变。
+- **📦 真实文件测试** - 增加含图片的 XLSX、PPTX 和 PDF 样例用于端到端转换验证。
+
 ### 🆕 v0.7.0 亮点
 - **✅ Markdown 转纯文本** - 清除 Markdown 格式，同时保留可读内容和代码文本，便于 AI 与文档工作流。
 - **✅ Word 转纯文本** - 将 Word 文档正文直接提取为干净的 `.txt` 文件。
+
+### 🖼️ 图片附件
+- **Markdown 转 Word** 会嵌入独立成行的本地 PNG、JPEG、GIF 和 BMP 图片。缺失或不支持的图片引用会以 Markdown 文本保留在文档中。
+- **DOCX 转 Markdown** 会将内嵌图片导出到 `.md` 旁边的 `<文档名>_images` 文件夹，并在 Markdown 中写入相对路径链接。
+- **XLSX 转 Markdown** 会提取工作表图片并标注单元格位置；**PPTX 转 Markdown** 会在对应幻灯片下添加图片链接。两者都使用同级 `<文档名>_images` 文件夹。
+- **PDF 转 Markdown** 会按页提取内嵌图片并生成链接；现有 PDF 转文本命令保持不变。
+- 图片提取支持 `.xlsx` 和 `.pptx`；旧格式 `.xls`、`.ppt` 暂不提取图片。PDF 提取需要 Poppler 的 `pdfimages` 工具。
+- Markdown 转 Word 目前只支持独立成行的本地图片；暂不支持远程图片、data URL 和与段落文字混排的行内图片。
 
 ### 🆕 v0.6.0 亮点
 - **✅ Markdown 转 Word 有序列表编号** - 缩进续行会保留在对应列表项中，后续项目不再重复从 1 开始。
@@ -114,6 +128,7 @@ npm run compile
 - `将Excel转换为Markdown` - 转换Excel文件为Markdown表格
 - `将Excel转换为CSV` - 转换Excel文件为CSV格式
 - `将PDF转换为文本` - 转换PDF为文本文件
+- `将PDF转换为Markdown（含图片）` - 提取PDF文本并按页链接内嵌图片 *(需要 Poppler `pdfimages`)*
 - `将PDF转换为图片` - 转换PDF页面为PNG图片 *(需要poppler-utils工具)*
 - `将PowerPoint转换为Markdown` - 转换PowerPoint演示文稿为Markdown
 - `提取Word表格为CSV` - 从Word文档提取表格为CSV格式
@@ -137,7 +152,7 @@ npm run compile
   - 有序和无序列表（支持嵌套）
   - 表格支持（包括对齐）
   - 引用块和水平线
-  - 链接和图片
+  - 将独立成行的本地 PNG、JPEG、GIF 和 BMP 图片嵌入 Word 文档
 - **专业输出**:
   - 清晰的Word文档 (.docx) 结构
   - 格式保留完美
@@ -163,8 +178,13 @@ npm run compile
 - 保留文本格式（粗体、斜体等）
 - 转换标题层级
 - 处理列表和表格
+- 将 DOCX 图片导出到 Markdown 文件旁边的 `<文档名>_images` 文件夹并生成链接
 - 支持 .docx 和 .doc 格式
 - 智能超时处理（避免.doc文件卡死）
+
+### PDF转Markdown
+- 保留提取到的PDF文本，并按页添加内嵌图片链接。
+- 图片保存在同级 `<文档名>_images` 目录；需要 Poppler `pdfimages` 工具。
 
 ### 纯文本转换
 - 移除 Markdown 标题、强调、链接、图片、列表、引用、代码围栏和表格语法
@@ -255,7 +275,7 @@ npm run compile
 所有转换后的文件将保存在原文件同目录下的相应格式：
 - Word → `.md` 文件
 - Excel → `.md` 文件（包含表格）
-- PDF → `.txt` 文件
+- PDF → `.md` 文件（文本和内嵌图片链接）或 `.txt` 文件
 
 ## 🚀 最新功能 (v0.6.0)
 

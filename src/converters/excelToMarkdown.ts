@@ -5,6 +5,12 @@ import { ConversionResult, ConversionOptions, MarkdownInfoConfig } from '../type
 import { FileUtils } from '../utils/fileUtils';
 import { I18n } from '../i18n';
 import { MarkdownInfoBlockGenerator, DocumentMetadata, ConversionWarning } from './markdownInfoBlockGenerator';
+import {
+  ExcelImageAsset,
+  extractExcelImageAssets,
+  formatExcelImageLinks,
+  writeExcelImageAssets
+} from './excelImageAssets';
 
 export class ExcelToMarkdownConverter {
   /**
@@ -42,12 +48,12 @@ export class ExcelToMarkdownConverter {
         FileUtils.getMarkdownInfoConfig() || 
         MarkdownInfoBlockGenerator.getDefaultConfig(fileExtension);
 
-      // Generate Markdown content
-      let markdown = await this.convertExcelToMarkdown(inputPath, maxRows, markdownConfig);
-
       // Generate output path
       const outputDir = options?.outputDirectory || config.outputDirectory || path.dirname(inputPath);
       const outputPath = FileUtils.generateOutputPath(inputPath, '.md', outputDir);
+
+      // Generate Markdown content
+      const markdown = await this.convertExcelToMarkdown(inputPath, maxRows, markdownConfig, outputPath);
 
       // Save Markdown file
       await FileUtils.writeFile(outputPath, markdown);
@@ -72,7 +78,12 @@ export class ExcelToMarkdownConverter {
   /**
    * Convert Excel/CSV document to Markdown format
    */
-  private static async convertExcelToMarkdown(filePath: string, maxRows: number, markdownConfig: MarkdownInfoConfig): Promise<string> {
+  private static async convertExcelToMarkdown(
+    filePath: string,
+    maxRows: number,
+    markdownConfig: MarkdownInfoConfig,
+    outputPath: string
+  ): Promise<string> {
     // Read file
     const fileContent = await fs.readFile(filePath);
     const workbook = xlsx.read(fileContent, { 
@@ -81,6 +92,7 @@ export class ExcelToMarkdownConverter {
       cellDates: true, // Auto convert dates
       raw: false       // Use formatted values instead of raw values
     });
+    const imageAssetsByWorksheet = await extractExcelImageAssets(filePath);
     
     // File information
     const fileStats = await fs.stat(filePath);
@@ -133,6 +145,10 @@ export class ExcelToMarkdownConverter {
       // Check if worksheet is effectively empty after filtering
       if (!sheet['!ref'] || nonEmptyData.length === 0) {
         markdown += `${I18n.t('excel.emptyWorksheet')}\n\n`;
+        markdown += await this.exportWorksheetImages(
+          imageAssetsByWorksheet.get(sheetName) || [],
+          outputPath
+        );
         if (markdownConfig.includeSectionSeparators) {
           markdown += '---\n\n';
         }
@@ -173,12 +189,25 @@ export class ExcelToMarkdownConverter {
         }
       }
       
+      markdown += await this.exportWorksheetImages(
+        imageAssetsByWorksheet.get(sheetName) || [],
+        outputPath
+      );
+
       if (markdownConfig.includeSectionSeparators) {
         markdown += '\n---\n\n';
       }
     }
     
     return markdown;
+  }
+
+  private static async exportWorksheetImages(
+    imageAssets: ExcelImageAsset[],
+    outputPath: string
+  ): Promise<string> {
+    const imageLinks = await writeExcelImageAssets(imageAssets, outputPath);
+    return formatExcelImageLinks(imageLinks, I18n.t('excel.images'));
   }
 
   /**

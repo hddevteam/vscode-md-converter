@@ -5,6 +5,11 @@ import { I18n } from '../i18n';
 import { ConversionResult, ConversionOptions, MarkdownInfoConfig } from '../types';
 import { FileUtils } from '../utils/fileUtils';
 import { MarkdownInfoBlockGenerator, DocumentMetadata, ConversionWarning } from './markdownInfoBlockGenerator';
+import {
+  exportPowerPointSlideImages,
+  formatPowerPointImageLinks,
+  PowerPointImageExportError
+} from './powerpointImageAssets';
 
 /**
  * PowerPoint to Markdown converter
@@ -42,19 +47,18 @@ export class PowerPointToMarkdownConverter {
         FileUtils.getMarkdownInfoConfig() ||
         MarkdownInfoBlockGenerator.getDefaultConfig(fileExtension);
 
+      const convConfig = FileUtils.getConfig();
+      const outputDir = options?.outputDirectory || convConfig.outputDirectory || path.dirname(inputPath);
+      const outputPath = FileUtils.generateOutputPath(inputPath, '.md', outputDir);
+
       // Generate Markdown content
       let markdown: string;
       if (fileExtension === '.pptx') {
-        markdown = await this.convertPptxToMarkdown(inputPath, markdownConfig);
+        markdown = await this.convertPptxToMarkdown(inputPath, outputPath, markdownConfig);
       } else {
         // .ppt format - provide guidance for conversion
         markdown = await this.handlePptFormat(inputPath, markdownConfig);
       }
-
-  // Generate output path
-  const convConfig = FileUtils.getConfig();
-  const outputDir = options?.outputDirectory || convConfig.outputDirectory || path.dirname(inputPath);
-      const outputPath = FileUtils.generateOutputPath(inputPath, '.md', outputDir);
 
       // Save Markdown file
       await FileUtils.writeFile(outputPath, markdown);
@@ -79,7 +83,11 @@ export class PowerPointToMarkdownConverter {
   /**
    * Convert PPTX file to Markdown format
    */
-  private static async convertPptxToMarkdown(filePath: string, markdownConfig: MarkdownInfoConfig): Promise<string> {
+  private static async convertPptxToMarkdown(
+    filePath: string,
+    outputPath: string,
+    markdownConfig: MarkdownInfoConfig
+  ): Promise<string> {
     const fileContent = await fs.readFile(filePath);
     const zip = await JSZip.loadAsync(fileContent);
     
@@ -190,6 +198,9 @@ export class PowerPointToMarkdownConverter {
             } else {
               markdown += `*${I18n.t('powerpoint.emptySlide')}*\n`;
             }
+
+            const imageLinks = await exportPowerPointSlideImages(zip, slideFiles[i], outputPath, slideNumber);
+            markdown += `\n${formatPowerPointImageLinks(imageLinks)}`;
             
             // Add notes for this slide if available
             if (i < notesFiles.length) {
@@ -214,6 +225,10 @@ export class PowerPointToMarkdownConverter {
       }
 
     } catch (extractionError) {
+      if (extractionError instanceof PowerPointImageExportError) {
+        throw extractionError;
+      }
+
       markdown += `\n## ${I18n.t('powerpoint.extractionError')}\n\n`;
       markdown += `${I18n.t('powerpoint.extractionErrorMessage', extractionError instanceof Error ? extractionError.message : I18n.t('error.unknownError'))}\n\n`;
       markdown += `${I18n.t('powerpoint.basicInfoOnly')}\n\n`;

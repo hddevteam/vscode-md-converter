@@ -2,7 +2,7 @@
   "name": "document-md-converter",
   "displayName": "OneClick Markdown Converter",
   "description": "Convert Word, Excel, PDF, and PowerPoint to Markdown/text with advanced range selection and batch processing. Export specific pages, worksheets, or slides with intuitive UI.",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "publisher": "luckyXmobile",
   "icon": "images/icon.png",
   "repository": {
@@ -58,6 +58,11 @@
       {
         "command": "document-md-converter.convertPdfToText",
         "title": "%commands.convertPdfToText%",
+        "category": "OneClick Markdown Converter"
+      },
+      {
+        "command": "document-md-converter.convertPdfToMarkdown",
+        "title": "%commands.convertPdfToMarkdown%",
         "category": "OneClick Markdown Converter"
       },
       {
@@ -181,6 +186,11 @@
         },
         {
           "when": "resourceExtname == .pdf",
+          "command": "document-md-converter.convertPdfToMarkdown",
+          "group": "document-converter@4"
+        },
+        {
+          "when": "resourceExtname == .pdf",
           "command": "document-md-converter.convertPdfToImage",
           "group": "document-converter@4"
         },
@@ -242,6 +252,9 @@
         },
         {
           "command": "document-md-converter.convertPdfToText"
+        },
+        {
+          "command": "document-md-converter.convertPdfToMarkdown"
         },
         {
           "command": "document-md-converter.convertPdfToImage"

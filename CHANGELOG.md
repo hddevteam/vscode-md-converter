@@ -4,6 +4,16 @@ All notable changes to the "document-md-converter" extension will be documented 
 
 Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how to structure this file.
 
+## [Unreleased]
+
+## [0.8.0] - 2026-12-17
+
+### Added
+- Markdown -> Word now embeds standalone local PNG, JPEG, GIF, and BMP images.
+- DOCX -> Markdown now exports embedded pictures to a sibling `<document-name>_images` folder and links them with relative paths.
+- XLSX -> Markdown and PPTX -> Markdown now export embedded images to sibling `_images` folders with worksheet/cell or slide references.
+- Added PDF -> Markdown conversion with per-page embedded-image links; the existing PDF -> Text conversion remains available.
+
 ## [0.7.0] - 2026-12-01
 
 ### Added
@@ -306,10 +316,6 @@ Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how 
   - Command handlers for both single file and batch operations
 - Enhanced internationalization support for PDF conversion features
 - Improved error handling and user feedback systems
-
-## [Unreleased]
-
-### Planned Features
 
 ## [0.1.6] - 2025-07-09
 

@@ -17,6 +17,7 @@ export const ChineseMessages: Messages = {
     convertExcelToMarkdown: '将Excel转换为Markdown',
     convertExcelToCsv: '将Excel转换为CSV',
     convertPdfToText: '将PDF转换为文本',
+    convertPdfToMarkdown: '将PDF转换为Markdown（含图片）',
     convertPdfToImage: '将PDF转换为图片',
     convertPowerPointToMarkdown: '将PowerPoint转换为Markdown',
     convertMarkdownToWord: '将Markdown转换为Word',
@@ -241,7 +242,8 @@ export const ChineseMessages: Messages = {
     outputFormatMarkdown: 'Markdown格式 (.md)',
     outputFormatCsv: 'CSV格式 (.csv)',
     worksheetConversionComplete: '工作表转换完成',
-    worksheetsConversionComplete: '工作表转换完成'
+    worksheetsConversionComplete: '工作表转换完成',
+    images: '图片'
   },
 
   // PDF conversion specific messages
@@ -258,6 +260,13 @@ export const ChineseMessages: Messages = {
     convertedFrom: '*转换自: {0}*',
     cannotReadFile: '无法读取PDF文件: {0}',
     cannotParseFile: '无法解析PDF文件: {0}'
+  },
+
+  pdfMarkdown: {
+    toolNotFound: '提取 PDF 内嵌图片需要 Poppler 的 pdfimages 工具。',
+    imagesByPage: '按页提取的内嵌图片',
+    page: '第 {0} 页',
+    imageAlt: '第 {0} 页图片 {1}'
   },
 
   // PDF to Image conversion specific messages

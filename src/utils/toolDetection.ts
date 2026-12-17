@@ -67,6 +67,34 @@ export class ToolDetection {
       installationGuide
     };
   }
+
+  static async detectPdfImagesUtils(): Promise<ToolAvailability> {
+    const installationGuide = this.getInstallationGuide();
+    const commands = ['pdfimages', 'pdfimages.exe'];
+
+    for (const command of commands) {
+      try {
+        const result = await execAsync(`${command} -v`);
+        const output = result.stderr || result.stdout;
+
+        if (output && output.includes('pdfimages')) {
+          return {
+            isInstalled: true,
+            version: this.parseVersion(output),
+            executablePath: command,
+            installationGuide
+          };
+        }
+      } catch {
+        continue;
+      }
+    }
+
+    return {
+      isInstalled: false,
+      installationGuide
+    };
+  }
   
   /**
    * Parse version information from command output

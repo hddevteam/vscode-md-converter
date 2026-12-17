@@ -4,12 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>VS Code 文档转 Markdown 扩展｜一键 Markdown 转换器</title>
-    <meta name="description" content="在 VS Code 中将 Word、Excel、PDF 和 PowerPoint 转换为 Markdown 或纯文本。支持表格保留、多文件批量转换及页面、工作表和幻灯片导出。">
-    <meta name="keywords" content="vscode扩展, markdown转换器, 一键转换器, word转markdown, markdown转word, word表格, markdown表格, excel转markdown, pdf转文本, powerpoint转markdown, 多选转换, 页面范围导出, 工作表导出">
+    <meta name="description" content="在 VS Code 中将 Word、Excel、PDF 和 PowerPoint 转换为 Markdown 或纯文本，支持 Markdown 转 Word、内嵌图片导出、表格保留与 CSV 提取，以及多文件/文件夹批量和页面、工作表、幻灯片范围转换，内置中英文界面。">
+    <meta name="keywords" content="vscode扩展, markdown转换器, 一键转换器, word转markdown, markdown转word, 内嵌图片导出, word表格, markdown表格, excel转markdown, pdf转markdown, powerpoint转markdown, 多选转换, 页面范围导出, 工作表导出">
     
     <!-- Open Graph Meta Tags -->
     <meta property="og:title" content="VS Code 文档转 Markdown 扩展｜一键 Markdown 转换器">
-    <meta property="og:description" content="在 VS Code 中将 Word、Excel、PDF 和 PowerPoint 转换为 Markdown 或纯文本。">
+    <meta property="og:description" content="在 VS Code 中将 Word、Excel、PDF 和 PowerPoint 转换为 Markdown 或纯文本，支持 Markdown 转 Word、图片导出、批量与范围转换，并内置中英文界面。">
     <meta property="og:image" content="https://hddevteam.github.io/vscode-md-converter/assets/images/og-image.png">
     <meta property="og:url" content="https://hddevteam.github.io/vscode-md-converter/zh-cn.html">
     <meta property="og:type" content="website">
@@ -23,7 +23,7 @@
     <!-- Twitter Card Meta Tags -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="VS Code 文档转 Markdown 扩展｜一键 Markdown 转换器">
-    <meta name="twitter:description" content="在 VS Code 中将 Word、Excel、PDF 和 PowerPoint 转换为 Markdown 或纯文本。">
+    <meta name="twitter:description" content="在 VS Code 中将 Word、Excel、PDF 和 PowerPoint 转换为 Markdown 或纯文本，支持 Markdown 转 Word、图片导出、批量与范围转换，并内置中英文界面。">
     <meta name="twitter:image" content="https://hddevteam.github.io/vscode-md-converter/assets/images/og-image.png">
     
     <!-- Favicon -->
@@ -108,7 +108,7 @@
             <div class="hero-content">
                 <div class="hero-badge">
                     <i class="fas fa-rocket"></i>
-                    最新 v0.7.0 - Markdown 与 Word 一键转换纯文本
+                    最新 v0.8.0 - 支持 Word、Excel、PPTX 和 PDF 内嵌图片导出
                 </div>
                 <h1 class="hero-title">
                     <span class="highlight">一键</span>文档转Markdown
@@ -328,7 +328,7 @@
                     <h3 class="feature-title">Markdown转Word ⭐</h3>
                     <p class="feature-description">
                         <strong>新增：</strong>增强的 Markdown 转 Word 功能。
-                        支持智能列表编号、嵌套列表、保留换行符、更稳定的表格解析和结构化诊断，生成更专业的文档。
+                        支持智能列表编号、嵌套列表、保留换行符、更稳定的表格解析和本地图片嵌入；DOCX 图片可导出到带链接的图片文件夹。
                     </p>
                 </div>
 
@@ -349,7 +349,7 @@
                     <h3 class="feature-title">Excel表格 ⭐</h3>
                     <p class="feature-description">
                         将.xlsx、.xls和.csv文件转换为清晰的Markdown表格或CSV格式。
-                        <strong>新功能：</strong>支持选择特定工作表进行导出，高级范围选择功能。
+                        XLSX 图片会导出到带单元格定位链接的图片文件夹。<strong>新功能：</strong>支持选择特定工作表进行导出。
                     </p>
                 </div>
                 
@@ -359,8 +359,7 @@
                     </div>
                     <h3 class="feature-title">PDF文档 ⭐</h3>
                     <p class="feature-description">
-                        从PDF文件中提取和优化文本，或将PDF页面转换为高质量PNG图片。
-                        <strong>新功能：</strong>支持按指定页面导出，精确选择需要的页面范围。
+                        提取PDF文本、将页面转换为PNG，或生成按页链接内嵌图片的Markdown。提取PDF图片需要 Poppler pdfimages。
                     </p>
                 </div>
                 
@@ -392,8 +391,8 @@
                     </div>
                     <h3 class="feature-title">PowerPoint演示文稿 ⭐</h3>
                     <p class="feature-description">
-                        将.pptx和.ppt文件转换为Markdown，包含幻灯片内容、演讲者备注和智能文本结构保持。
-                        <strong>新功能：</strong>支持选择特定幻灯片进行导出，精确控制转换范围。
+                        将.pptx和.ppt文件转换为Markdown，包含幻灯片内容、演讲者备注和可链接的PPTX图片。
+                        <strong>新功能：</strong>支持选择特定幻灯片进行导出。
                     </p>
                 </div>
                 

@@ -3,6 +3,7 @@ import { convertWordToMarkdown } from './commands/convertWordToMarkdown';
 import { convertExcelToMarkdown } from './commands/convertExcelToMarkdown';
 import { convertExcelToCsv } from './commands/convertExcelToCsv';
 import { convertPdfToText } from './commands/convertPdfToText';
+import { convertPdfToMarkdown } from './commands/convertPdfToMarkdown';
 import { convertPdfToImage, batchConvertPdfToImage } from './commands/convertPdfToImage';
 import { convertPowerPointToMarkdown } from './commands/convertPowerPointToMarkdown';
 import { convertMarkdownToWord } from './commands/convertMarkdownToWord';
@@ -56,6 +57,13 @@ export async function activate(context: vscode.ExtensionContext) {
         async (uri?: vscode.Uri) => {
           console.log('Executing PDF to Text command, URI:', uri?.fsPath);
           return convertPdfToText(uri);
+        }
+      ),
+      vscode.commands.registerCommand(
+        'document-md-converter.convertPdfToMarkdown',
+        async (uri?: vscode.Uri) => {
+          console.log('Executing PDF to Markdown command, URI:', uri?.fsPath);
+          return convertPdfToMarkdown(uri);
         }
       ),
       vscode.commands.registerCommand(

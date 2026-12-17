@@ -3,6 +3,7 @@
   "commands.convertExcelToMarkdown": "将Excel转换为Markdown", 
   "commands.convertExcelToCsv": "将Excel转换为CSV",
   "commands.convertPdfToText": "将PDF转换为文本",
+  "commands.convertPdfToMarkdown": "将PDF转换为Markdown（含图片）",
   "commands.convertPdfToImage": "将PDF转换为图片",
   "commands.convertPowerPointToMarkdown": "将PowerPoint转换为Markdown",
   "commands.convertMarkdownToWord": "将Markdown转换为Word",

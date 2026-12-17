@@ -6,12 +6,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Word to Markdown Converter for VS Code | OneClick</title>
-    <meta name="description" content="Convert Word, Excel, PDF, and PowerPoint files to Markdown or plain text in VS Code. Preserve tables and batch convert documents with OneClick Markdown Converter.">
-    <meta name="keywords" content="vscode extension, markdown converter, oneclick converter, word to markdown, markdown to word, word tables, markdown tables, excel to markdown, pdf to text, powerpoint to markdown, page range export, worksheet export">
+    <meta name="description" content="Convert Word, Excel, PDF, and PowerPoint files to Markdown or plain text in VS Code. Preserve tables, export embedded images, and batch convert documents.">
+    <meta name="keywords" content="vscode extension, markdown converter, oneclick converter, word to markdown, markdown to word, embedded image export, word tables, markdown tables, excel to markdown, pdf to markdown, powerpoint to markdown, page range export, worksheet export">
     
     <!-- Open Graph Meta Tags -->
     <meta property="og:title" content="Word to Markdown Converter for VS Code | OneClick">
-    <meta property="og:description" content="Convert Word, Excel, PDF, and PowerPoint files to Markdown or plain text in VS Code.">
+    <meta property="og:description" content="Convert Word, Excel, PDF, and PowerPoint files to Markdown or text and export embedded images in VS Code.">
     <meta property="og:image" content="https://hddevteam.github.io/vscode-md-converter/assets/images/og-image.png">
     <meta property="og:url" content="https://hddevteam.github.io/vscode-md-converter/">
     <meta property="og:type" content="website">
@@ -25,7 +25,7 @@
     <!-- Twitter Card Meta Tags -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Word to Markdown Converter for VS Code | OneClick">
-    <meta name="twitter:description" content="Convert Word, Excel, PDF, and PowerPoint files to Markdown or plain text in VS Code.">
+    <meta name="twitter:description" content="Convert Word, Excel, PDF, and PowerPoint files to Markdown or text and export embedded images in VS Code.">
     <meta name="twitter:image" content="https://hddevteam.github.io/vscode-md-converter/assets/images/og-image.png">
     
     <!-- Favicon -->
@@ -105,7 +105,7 @@
             <div class="hero-content">
                 <div class="hero-badge">
                     <i class="fas fa-rocket"></i>
-                    Latest v0.7.0 - Convert Markdown and Word to clean plain text
+                    Latest v0.8.0 - Embedded image export across Word, Excel, PPTX, and PDF
                 </div>
                 <h1 class="hero-title">
                     <span class="highlight">OneClick</span> Document to Markdown Conversion
@@ -325,7 +325,7 @@
                     <h3 class="feature-title">Markdown to Word ⭐</h3>
                     <p class="feature-description">
                         <strong>NEW:</strong> Enhanced Markdown to Word conversion. 
-                        Smart list numbering, nested list support, preserved line breaks, safer table parsing, and structured diagnostics for professional documents.
+                        Smart list numbering, nested lists, preserved line breaks, safer tables, and local image embedding. DOCX pictures export to linked image folders.
                     </p>
                 </div>
 
@@ -346,7 +346,7 @@
                     <h3 class="feature-title">Excel Spreadsheets ⭐</h3>
                     <p class="feature-description">
                         Transform .xlsx, .xls, and .csv files into clean Markdown tables 
-                        or convert Excel files directly to CSV format. <strong>NEW:</strong> Worksheet export - Select specific worksheets for conversion.
+                        or convert Excel files directly to CSV format. XLSX images are exported to linked folders with cell references. <strong>NEW:</strong> Worksheet export.
                     </p>
                 </div>
                 
@@ -356,8 +356,7 @@
                     </div>
                     <h3 class="feature-title">PDF Documents ⭐</h3>
                     <p class="feature-description">
-                        Extract and optimize text from PDF files or convert PDF pages to high-quality PNG images. 
-                        <strong>NEW:</strong> Page range export - Select specific page ranges for precise conversion.
+                        Extract text, convert PDF pages to PNG, or create Markdown with embedded-image links grouped by page. PDF image extraction requires Poppler pdfimages.
                     </p>
                 </div>
                 
@@ -390,7 +389,7 @@
                     <h3 class="feature-title">PowerPoint Presentations ⭐</h3>
                     <p class="feature-description">
                         Convert .pptx and .ppt files to Markdown with slide content, 
-                        speaker notes, and smart text structure preservation. <strong>NEW:</strong> Slide export - Select specific slides for conversion.
+                        speaker notes, linked PPTX images, and smart text structure preservation. <strong>NEW:</strong> Slide export.
                     </p>
                 </div>
                 

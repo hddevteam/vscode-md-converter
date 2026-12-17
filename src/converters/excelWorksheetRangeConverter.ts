@@ -6,6 +6,12 @@ import { ConversionResult, ConversionOptions } from '../types';
 import { FileUtils } from '../utils/fileUtils';
 import { I18n } from '../i18n';
 import { CsvWriterBase } from './csvWriterBase';
+import {
+  ExcelImageLink,
+  extractExcelImageAssets,
+  formatExcelImageLinks,
+  writeExcelImageAssets
+} from './excelImageAssets';
 
 /**
  * Worksheet selection result
@@ -199,6 +205,7 @@ export class ExcelWorksheetRangeConverter extends CsvWriterBase {
         cellDates: true,
         raw: false
       });
+      const imageAssetsByWorksheet = await extractExcelImageAssets(inputPath);
 
       const basename = path.basename(inputPath, path.extname(inputPath));
 
@@ -226,7 +233,11 @@ export class ExcelWorksheetRangeConverter extends CsvWriterBase {
           const outputPath = path.join(outputDir, outputFileName);
 
           if (outputFormat === 'markdown') {
-            await this.convertWorksheetToMarkdown(sheet, worksheetName, outputPath, basename);
+            const imageLinks = await writeExcelImageAssets(
+              imageAssetsByWorksheet.get(worksheetName) || [],
+              outputPath
+            );
+            await this.convertWorksheetToMarkdown(sheet, worksheetName, outputPath, basename, imageLinks);
           } else {
             await this.convertWorksheetToCsv(sheet, worksheetName, outputPath);
           }
@@ -277,7 +288,8 @@ export class ExcelWorksheetRangeConverter extends CsvWriterBase {
     sheet: xlsx.WorkSheet,
     worksheetName: string,
     outputPath: string,
-    basename: string
+    basename: string,
+    imageLinks: ExcelImageLink[]
   ): Promise<void> {
     let markdown = '';
     
@@ -301,6 +313,7 @@ export class ExcelWorksheetRangeConverter extends CsvWriterBase {
     // Check if worksheet is empty after filtering
     if (!sheet['!ref'] || nonEmptyData.length === 0) {
       markdown += `${I18n.t('excel.emptyWorksheet')}\n\n`;
+      markdown += formatExcelImageLinks(imageLinks, I18n.t('excel.images'));
       await FileUtils.writeFile(outputPath, markdown);
       return;
     }
@@ -337,6 +350,7 @@ export class ExcelWorksheetRangeConverter extends CsvWriterBase {
     }
     
     markdown += '\n';
+    markdown += formatExcelImageLinks(imageLinks, I18n.t('excel.images'));
     
     await FileUtils.writeFile(outputPath, markdown);
   }
